@@ -63,6 +63,7 @@ A visitor sees a greeting.
 {criteria}
 ## Files
 - `src/app.py`: changed
+- `src/Listed/Listed.csproj`, `web/Listed/Listed.csproj`: a new package
 - `tests/*.py`: new
 
 ## API changes
@@ -95,7 +96,7 @@ class Sandbox:
             "enforced_checks": {"file": "check.py", "pattern": "for w in \\(([^)]+)\\)"},
             "flaky_markers": ["\\b[1-9]\\d* flaky\\b"],
             "job_writes": ["factory/jobs/**", "factory/board.json", "factory/backlog.md"],
-            "forbidden": ["factory/**", ".claude/**", "check.py"], "forbidden_unless_in_spec": ["deps.txt"],
+            "forbidden": ["factory/**", ".claude/**", "check.py"], "forbidden_unless_in_spec": ["deps.txt", "**/*.csproj", "**/Directory.Packages.props"],
             "dependency_paths": ["deps.txt"], "api_paths": ["src/api.py"], "eval_paths": ["evals/**"], "risky_paths": [],
         }  # fmt: skip
         files = {
@@ -103,6 +104,8 @@ class Sandbox:
             "factory/readiness.md": "# Readiness\n- [x] Done\n- [ ] Scanner installed\n",
             "factory/.gitignore": "/board.json\n/jobs/\n*.tmp\n", "check.py": CHECK, "drafts.py": DRAFTS, "run.py": RUN,
             "src/app.py": "start = 1\n", "deps.txt": "none\n",
+            "src/App/App.csproj": "<Project/>\n", "src/Listed/Listed.csproj": "<Project/>\n",
+            "web/Directory.Packages.props": "<Project/>\n", "web/Listed/Listed.csproj": "<Project/>\n",
         }  # fmt: skip
         for name, text in files.items():
             self.put(name, text)
@@ -231,6 +234,12 @@ def guard_cases(box: Sandbox, job: str) -> None:
         ("Write", f"factory/jobs/{job}/tests/tests/test_{job[:3]}_1.py", "builder"),
         ("Write", f"{common.PLUGIN}/agents/builder.md", "builder"), ("Bash", f'echo x >> "{common.PLUGIN.as_posix()}/hooks/hooks.json"', ""),
         ("Bash", "gh pr merge x --squash", ""), ("Bash", f"factory.py x; {FACTORY} approve x", "builder"),
+        ("Bash", "dotnet add src/App package Dapper", "builder"), ("Bash", "cd src/App && dotnet add package Dapper", "builder"),
+        ("Bash", "dotnet package add Dapper --project src/App/App.csproj", "builder"), ("Bash", "dotnet package add Dapper --project=src/App", "builder"),
+        ("PowerShell", "dotnet.exe remove src\\App\\App.csproj package Dapper", "builder"),
+        ("Bash", "dotnet add src/App reference src/Listed", "builder"), ("Bash", "dotnet reference add src/Listed --project src/App", "builder"),
+        ("Bash", "dotnet add web/Listed package Dapper", "builder"),  # the version goes into Directory.Packages.props
+        ("Bash", "dotnet test tests/App.Tests", "code-reviewer"), ("Bash", "cd src && dotnet test --no-build", "approver"),
     ]  # fmt: skip
     allowed = [
         ("Write", "src/new.py", "builder"), ("Write", f"factory/jobs/{job}/build.md", "builder"),
@@ -251,6 +260,9 @@ def guard_cases(box: Sandbox, job: str) -> None:
         ("Bash", "git clean -nd", "builder"), ("Bash", "git restore src/app.py", "builder"), ("Bash", "git restore --staged src/app.py", "builder"),
         ("Bash", "git stash list", "builder"), ("Bash", "git log -3 --oneline", "code-reviewer"), ("Bash", "just test src", "builder"), ("Write", "src/other.py", "other:code-reviewer"),
         ("Write", f"factory/jobs/{job}/test-changes/tests/test_{job[:3]}_1.py", "builder"),
+        ("Bash", "dotnet add src/Listed package Dapper --version 2.1.0", "builder"), ("Bash", "dotnet add web/Listed reference src/App", "builder"),
+        ("Bash", "dotnet test tests/App.Tests", "builder"), ("Bash", "dotnet list src/App package", "code-reviewer"),
+        ("Bash", "dotnet build src/App", "code-reviewer"), ("Bash", "dotnet add --help", "builder"),
     ]  # fmt: skip
     with ThreadPoolExecutor(6) as pool:
         for wanted, cases in ((2, blocked), (0, allowed)):
@@ -603,6 +615,16 @@ def templates_part(base: Path) -> None:
     check("the chosen theme names the agents", code == 0 and "Rigger" in out, out)
     code, out = run("factory.py", "status")
     check("a new project is not ready for a job", "Every step of the check command is switched on" in out, out)
+
+    stacks = SCRIPTS.parents[2] / "templates" / "stacks"
+    chosen = common.read(folder / "project.md")
+    for name in ("dotnet",):
+        text = common.read(stacks / f"{name}.md") if (stacks / f"{name}.md").exists() else ""
+        example = common.re.search(r"```json\n(\{.*?\n\})\n```", text, common.re.S)
+        common.write(folder / "project.md", f"# Library\n\n## Factory settings\n\n```json factory\n{example[1] if example else '{}'}\n```\n")
+        code, out = run("scaffold.py", "check-settings")
+        check(f"the example settings for {name} are complete", code == 0, out)
+    common.write(folder / "project.md", chosen)
 
     themes = SCRIPTS.parents[2] / "templates" / "themes"
     for path in sorted(themes.glob("*.json")):

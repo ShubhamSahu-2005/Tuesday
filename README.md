@@ -15,6 +15,8 @@ A software factory for Claude Code. You ask for one feature or report one bug; a
 
 ## Before you start
 
+Your project can use any stack. Python is needed only to run the factory, and the check, test and format commands are your own. For .NET and Blazor, setup also asks about the known pitfalls and adds them to job 0 and the readiness list.
+
 | You need | Notes |
 |---|---|
 | Claude Code | tested with 2.1.358 |
