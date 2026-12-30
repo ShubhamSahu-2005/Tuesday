@@ -69,6 +69,12 @@ Do not hold back questions to save time. If a file below needs something the doc
 ### Starter rules
 The folder `templates/rules-stack/` of this plugin holds starter rules: general.md, service.md, web.md and ai.md. Read those that fit the stack. Show the user the rules that fit and that no document already sets, and ask which to take. Each rule taken becomes part of one decision, which is its source. Take none without an answer.
 
+### Stack starter
+The folder `templates/stacks/` of this plugin holds one file for each stack with known pitfalls: dotnet.md for .NET and Blazor. Read the one that fits as soon as the stack is known: after Phase 1 if the documents name it, otherwise after round 4. If none fits, go on without one.
+- "Ask": add its open questions to the rounds they belong to.
+- "Rules to take": show them in one question, without those a document already settles. Each rule taken becomes a decision, with the starter's reason. Take none without an answer.
+- "Settings", "Job 0" and "Readiness": use them in Phases 3, 5 and 6, but only the parts that follow from a rule taken or an answer given.
+
 ## Phase 3: write the files
 
 Every line must cite a source: a document section (`<!-- Requirements 3.2 -->`) or a decision number (`<!-- D-04 -->`). No source, no line. One fact per line, short.
@@ -140,7 +146,7 @@ Fix anything that fails, then list what you fixed.
 
 1. For a typed theme idea, first make the theme: see "New theme".
 2. Run `scaffold.py start --theme <id>`. It copies the board, backlog, readiness list, dashboard, themes and factory/.gitignore into factory/, and leaves a file that is already there as it is. It checks the settings block and names what is wrong.
-3. Put the project's own checks in factory/readiness.md: one item for each check step, and one for each thing the first job needs, each with its proof. Leave every item unticked; only a human ticks one.
+3. Put the project's own checks in factory/readiness.md: one item for each check step, and one for each thing the first job needs, each with its proof. Add the stack starter's readiness items. Leave every item unticked; only a human ticks one.
 4. Run `factory.py status`. It must print the readiness list.
 
 ## Phase 6: report
@@ -149,7 +155,7 @@ Show the user the six files, then list:
 1. Deferred items and what each blocks
 2. Enforce in config: rules for linters, type checkers or tests
 3. Anything in the documents you left out, and why
-4. The job 0 list: what must be built by hand before the factory runs its first job
+4. The job 0 list: what must be built by hand before the factory runs its first job, with the stack starter's items. For a file to copy from this plugin, give its full path
 5. Inputs for the design step: any visual, brand, accessibility or screen-size requirement in the documents, with citations
 6. Superseded sections: every document section that a higher-precedence source now overrides, so the documents can be updated
 7. How to see the dashboard: `python -m http.server 8765 --bind 127.0.0.1 --directory factory`, then http://localhost:8765/dashboard.html

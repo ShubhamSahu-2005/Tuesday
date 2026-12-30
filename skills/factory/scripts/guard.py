@@ -137,13 +137,16 @@ class Guard:
                         self.check_write(value, cwd)
             elif head in CODE:
                 self.check_code(head, rest, fed, cwd)
+            elif head == "dotnet":
+                for path in dotnet_writes(rest, cwd):
+                    self.check_write(str(path), cwd)
             self.check_tests(head, rest)
 
     def check_tests(self, head: str, rest: list[str]) -> None:
         if not self.known_agent or self.agent in TESTERS:
             return
         names = [w for w in rest if not w.startswith("-")]
-        runs = head in {"pytest", "vitest", "playwright"} or (head in CODE and rest[:2] == ["-m", "pytest"])
+        runs = head in {"pytest", "vitest", "playwright"} or (head in CODE and rest[:2] == ["-m", "pytest"]) or (head == "dotnet" and names[:1] == ["test"])
         if runs or self.is_test_command(head, names):
             raise Blocked(f"{self.agent} runs no tests; the gate's log and evidence/ are in the round folder")
 
@@ -464,6 +467,31 @@ def python_writes(body: str, arguments: list[str]) -> list[str]:
     if code.unsure:  # it writes somewhere the code does not say, so every path it names counts
         code.found += [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and path_like(n.value)]
     return code.found
+
+
+def dotnet_writes(words: list[str], cwd: Path) -> list[Path]:
+    """The files that adding or removing a package or reference changes, in the old word order and the new one."""
+    names = [w for w in words if not w.startswith("-")]
+    if names[:1] in (["add"], ["remove"]):  # dotnet add [project] package <name>
+        kind = next((w for w in names[1:3] if w in {"package", "reference"}), "")
+        if not kind:
+            return []
+        place = "." if names[1] == kind else names[1]
+    elif names[:1] in (["package"], ["reference"]) and names[1:2] and names[1] in {"add", "remove", "update"}:
+        kind, place = names[0], "."
+    else:
+        return []
+    for word, following in zip(words, [*words[1:], ""], strict=True):
+        if word == "--project":
+            place = following
+        elif word.startswith("--project="):
+            place = word.partition("=")[2]
+    project = resolve(place, cwd)
+    out = sorted(project.glob("*.*proj")) if project.is_dir() else [project]
+    if kind == "package":  # with central versions, the version goes into the nearest of these files
+        central = (folder / "Directory.Packages.props" for folder in [project, *project.parents])
+        out += [path for path in central if path.is_file()][:1]
+    return out
 
 
 def has_in_place(words: list[str]) -> bool:
