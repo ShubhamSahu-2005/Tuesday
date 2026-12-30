@@ -1,0 +1,12 @@
+{
+  "name": "tuesday",
+  "description": "The tuesday plugin: a software factory for Claude Code.",
+  "owner": { "name": "Shubham Sahu" },
+  "plugins": [
+    {
+      "name": "tuesday",
+      "source": "./",
+      "description": "A software factory: takes a feature or bug from request to a tested, reviewed pull request that you approve."
+    }
+  ]
+}

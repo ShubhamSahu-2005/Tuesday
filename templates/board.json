@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "updated": "2000-01-01T00:00:00Z",
+  "human_first": {
+    "limit": 5,
+    "finished": 0
+  },
+  "merged_since_gardener": 0,
+  "merged_since_architect": 0,
+  "jobs": []
+}

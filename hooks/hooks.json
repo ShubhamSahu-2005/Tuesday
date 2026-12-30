@@ -1,0 +1,66 @@
+{
+  "description": "Blocks forbidden writes and git commands while a factory job is open, and records the team chat.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/skills/factory/scripts/guard.py"
+            ],
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/skills/factory/scripts/chat.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "AskUserQuestion|SubagentHandback",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/skills/factory/scripts/chat.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/skills/factory/scripts/chat.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "id": "plain",
+  "name": "Plain",
+  "description": "No theme, just the board.",
+  "scheme": "light",
+  "original": "Letters on a coloured square; there are no characters.",
+  "fonts": {
+    "body": "system-ui, \"Segoe UI\", sans-serif",
+    "heading": "system-ui, \"Segoe UI\", sans-serif",
+    "display": "system-ui, \"Segoe UI\", sans-serif"
+  },
+  "backdrop": "",
+  "colours": {
+    "space": "#f3f5f9",
+    "panel": "#ffffff",
+    "raised": "#e9edf5",
+    "hover": "#dbe2ef",
+    "line": "#b4bdce",
+    "text": "#1a2233",
+    "soft": "#4a5468",
+    "focus": "#0b3fa8",
+    "good": "#17653a",
+    "bad": "#a11226",
+    "wait": "#7d4300",
+    "info": "#1b4f9c",
+    "gold": "#b88a00",
+    "silver": "#8791a5",
+    "bronze": "#a4622c",
+    "none": "#7d879a",
+    "calling": "#ffeaa8",
+    "call": "#fff4cc",
+    "active": "#e2ecfb",
+    "alarm": "#fbdde0",
+    "alarm2": "#f8ccd1",
+    "ground": "#eef1f6",
+    "groundline": "#a9b4c7",
+    "region": "#ffffff",
+    "regiontext": "#39435a",
+    "deep": "#eef1f7",
+    "ink": "#a9b4c7",
+    "feed": "#f7f9fc",
+    "feeddot": "#e3e8f1",
+    "commsline": "#8f9cb5",
+    "bar1": "#e2e8f3",
+    "bar2": "#e2e8f3",
+    "bar3": "#e2e8f3",
+    "bartext": "#1a2233",
+    "accent": "#d5e2f8",
+    "accent2": "#c3d5f3",
+    "paper": "#ffffff",
+    "print": "#1a2233",
+    "printsoft": "#4a5468",
+    "note": "#1a2233",
+    "notetext": "#ffffff"
+  },
+  "scenery": false,
+  "words": {
+    "project": "Modules",
+    "module": "module",
+    "modules": "modules",
+    "job": "job",
+    "jobs": "jobs",
+    "title": "Factory",
+    "chat": "Messages",
+    "notReady": "Not ready yet",
+    "stations": "Steps",
+    "health": "Numbers",
+    "called": "Needs you",
+    "waiting": "Waiting for you",
+    "clear": "Nothing waits for you",
+    "merged": "merged",
+    "revertedOne": "reverted",
+    "revertedMany": "reverted",
+    "active": "under way",
+    "between": "Between jobs",
+    "view": "board view",
+    "strength": "Checks switched on",
+    "specReady": "The spec is ready. Read it."
+  },
+  "states": {
+    "intake": {"icon": "▶", "label": "Intake"},
+    "module-context": {"icon": "▶", "label": "Finding patterns"},
+    "spec-writer": {"icon": "▶", "label": "Writing the spec"},
+    "spec-review": {"icon": "✎", "label": "Spec waits for you"},
+    "builder": {"icon": "▶", "label": "Building"},
+    "gate": {"icon": "▶", "label": "Running the checks"},
+    "evidence": {"icon": "▶", "label": "Recording proof"},
+    "review": {"icon": "▶", "label": "In review"},
+    "approver": {"icon": "▶", "label": "Being judged"},
+    "needs-human": {"icon": "⚑", "label": "Needs you"},
+    "ready": {"icon": "✔", "label": "Ready to approve"},
+    "merged": {"icon": "✔", "label": "Merged"},
+    "rejected": {"icon": "■", "label": "Rejected"},
+    "reverted": {"icon": "✖", "label": "Reverted"},
+    "reworked": {"icon": "✔", "label": "Merged after rework"}
+  },
+  "roles": {
+    "you": {
+      "name": "You",
+      "short": "You",
+      "description": "Decide what is released and merged",
+      "colour": "#1d4f91",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#1d4f91"], [1, 3, 30, 26, "#1d4f91"], [2, 2, 28, 28, "#1d4f91"], [4, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"],
+          [6, 13, 2, 2, "#ffffff"], [10, 13, 2, 2, "#ffffff"], [8, 15, 2, 2, "#ffffff"], [8, 17, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"],
+          [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"], [22, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"],
+          [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"], [24, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"],
+          [24, 17, 2, 2, "#ffffff"], [18, 19, 2, 2, "#ffffff"], [20, 19, 2, 2, "#ffffff"], [22, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "control": {
+      "name": "Orchestrator",
+      "short": "Orchestrator",
+      "description": "Moves the jobs along",
+      "colour": "#4a5160",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#4a5160"], [1, 3, 30, 26, "#4a5160"], [2, 2, 28, 28, "#4a5160"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [12, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"], [12, 15, 2, 2, "#ffffff"],
+          [4, 17, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"], [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"],
+          [16, 11, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"], [22, 11, 2, 2, "#ffffff"],
+          [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"], [18, 15, 2, 2, "#ffffff"],
+          [20, 15, 2, 2, "#ffffff"], [22, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"], [22, 17, 2, 2, "#ffffff"],
+          [16, 19, 2, 2, "#ffffff"], [24, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "module-context": {
+      "name": "Context",
+      "short": "Context",
+      "description": "Finds the patterns",
+      "colour": "#1f6b4a",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#1f6b4a"], [1, 3, 30, 26, "#1f6b4a"], [2, 2, 28, 28, "#1f6b4a"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"],
+          [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"], [12, 19, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"],
+          [20, 11, 2, 2, "#ffffff"], [22, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"],
+          [16, 15, 2, 2, "#ffffff"], [24, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"], [24, 17, 2, 2, "#ffffff"],
+          [18, 19, 2, 2, "#ffffff"], [20, 19, 2, 2, "#ffffff"], [22, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "spec-writer": {
+      "name": "Spec writer",
+      "short": "Spec",
+      "description": "Writes the spec",
+      "colour": "#6b3fa0",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#6b3fa0"], [1, 3, 30, 26, "#6b3fa0"], [2, 2, 28, 28, "#6b3fa0"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [6, 15, 2, 2, "#ffffff"], [8, 15, 2, 2, "#ffffff"],
+          [10, 15, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"], [4, 19, 2, 2, "#ffffff"], [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"],
+          [10, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"],
+          [22, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"],
+          [18, 15, 2, 2, "#ffffff"], [20, 15, 2, 2, "#ffffff"], [22, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"],
+          [16, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "builder": {
+      "name": "Builder",
+      "short": "Builder",
+      "description": "Builds it",
+      "colour": "#99440f",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#99440f"], [1, 3, 30, 26, "#99440f"], [2, 2, 28, 28, "#99440f"], [4, 11, 2, 2, "#ffffff"], [6, 11, 2, 2, "#ffffff"],
+          [8, 11, 2, 2, "#ffffff"], [10, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [12, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"],
+          [6, 15, 2, 2, "#ffffff"], [8, 15, 2, 2, "#ffffff"], [10, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"],
+          [4, 19, 2, 2, "#ffffff"], [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"],
+          [24, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"],
+          [24, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"], [24, 17, 2, 2, "#ffffff"], [18, 19, 2, 2, "#ffffff"],
+          [20, 19, 2, 2, "#ffffff"], [22, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "security-reviewer": {
+      "name": "Security reviewer",
+      "short": "Security",
+      "description": "Reviews security",
+      "colour": "#a32638",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#a32638"], [1, 3, 30, 26, "#a32638"], [2, 2, 28, 28, "#a32638"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [6, 15, 2, 2, "#ffffff"], [8, 15, 2, 2, "#ffffff"],
+          [10, 15, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"], [4, 19, 2, 2, "#ffffff"], [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"],
+          [10, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"],
+          [22, 11, 2, 2, "#ffffff"], [24, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"],
+          [18, 15, 2, 2, "#ffffff"], [20, 15, 2, 2, "#ffffff"], [22, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"],
+          [16, 19, 2, 2, "#ffffff"], [18, 19, 2, 2, "#ffffff"], [20, 19, 2, 2, "#ffffff"], [22, 19, 2, 2, "#ffffff"],
+          [24, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "code-reviewer": {
+      "name": "Code reviewer",
+      "short": "Code",
+      "description": "Reviews the code",
+      "colour": "#0f6670",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#0f6670"], [1, 3, 30, 26, "#0f6670"], [2, 2, 28, 28, "#0f6670"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"],
+          [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"], [12, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"],
+          [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"], [22, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"],
+          [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"], [18, 15, 2, 2, "#ffffff"], [20, 15, 2, 2, "#ffffff"],
+          [22, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"], [22, 17, 2, 2, "#ffffff"], [16, 19, 2, 2, "#ffffff"],
+          [24, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "approver": {
+      "name": "Approver",
+      "short": "Approver",
+      "description": "Judges the job",
+      "colour": "#8a2a6a",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#8a2a6a"], [1, 3, 30, 26, "#8a2a6a"], [2, 2, 28, 28, "#8a2a6a"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [12, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"], [6, 15, 2, 2, "#ffffff"],
+          [8, 15, 2, 2, "#ffffff"], [10, 15, 2, 2, "#ffffff"], [12, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"],
+          [4, 19, 2, 2, "#ffffff"], [12, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"],
+          [22, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"],
+          [18, 15, 2, 2, "#ffffff"], [20, 15, 2, 2, "#ffffff"], [22, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"],
+          [16, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "architect": {
+      "name": "Architect",
+      "short": "Architect",
+      "description": "Reviews the modules",
+      "colour": "#3b4bb0",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#3b4bb0"], [1, 3, 30, 26, "#3b4bb0"], [2, 2, 28, 28, "#3b4bb0"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [12, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"], [6, 15, 2, 2, "#ffffff"],
+          [8, 15, 2, 2, "#ffffff"], [10, 15, 2, 2, "#ffffff"], [12, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"],
+          [4, 19, 2, 2, "#ffffff"], [12, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"],
+          [22, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"],
+          [18, 15, 2, 2, "#ffffff"], [20, 15, 2, 2, "#ffffff"], [22, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"],
+          [22, 17, 2, 2, "#ffffff"], [16, 19, 2, 2, "#ffffff"], [24, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "backlog-writer": {
+      "name": "Backlog writer",
+      "short": "Backlog",
+      "description": "Splits big work",
+      "colour": "#76560c",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#76560c"], [1, 3, 30, 26, "#76560c"], [2, 2, 28, 28, "#76560c"], [4, 11, 2, 2, "#ffffff"], [6, 11, 2, 2, "#ffffff"],
+          [8, 11, 2, 2, "#ffffff"], [10, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [12, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"],
+          [6, 15, 2, 2, "#ffffff"], [8, 15, 2, 2, "#ffffff"], [10, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"],
+          [4, 19, 2, 2, "#ffffff"], [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"],
+          [16, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"], [16, 19, 2, 2, "#ffffff"],
+          [18, 19, 2, 2, "#ffffff"], [20, 19, 2, 2, "#ffffff"], [22, 19, 2, 2, "#ffffff"], [24, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "note-writer": {
+      "name": "Note writer",
+      "short": "Notes",
+      "description": "Explains failures",
+      "colour": "#4d6416",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#4d6416"], [1, 3, 30, 26, "#4d6416"], [2, 2, 28, 28, "#4d6416"], [4, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"],
+          [4, 13, 2, 2, "#ffffff"], [6, 13, 2, 2, "#ffffff"], [12, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"], [8, 15, 2, 2, "#ffffff"],
+          [12, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"], [10, 17, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"], [4, 19, 2, 2, "#ffffff"],
+          [12, 19, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"], [22, 11, 2, 2, "#ffffff"],
+          [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"], [24, 15, 2, 2, "#ffffff"],
+          [16, 17, 2, 2, "#ffffff"], [24, 17, 2, 2, "#ffffff"], [18, 19, 2, 2, "#ffffff"], [20, 19, 2, 2, "#ffffff"],
+          [22, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "gardener": {
+      "name": "Dead-code finder",
+      "short": "Dead code",
+      "description": "Finds dead code",
+      "colour": "#2f6b2c",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#2f6b2c"], [1, 3, 30, 26, "#2f6b2c"], [2, 2, 28, 28, "#2f6b2c"], [4, 11, 2, 2, "#ffffff"], [6, 11, 2, 2, "#ffffff"],
+          [8, 11, 2, 2, "#ffffff"], [10, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [12, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"],
+          [12, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"], [12, 17, 2, 2, "#ffffff"], [4, 19, 2, 2, "#ffffff"], [6, 19, 2, 2, "#ffffff"],
+          [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"], [18, 11, 2, 2, "#ffffff"], [20, 11, 2, 2, "#ffffff"], [22, 11, 2, 2, "#ffffff"],
+          [24, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"],
+          [18, 19, 2, 2, "#ffffff"], [20, 19, 2, 2, "#ffffff"], [22, 19, 2, 2, "#ffffff"], [24, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "gate": {
+      "name": "Check",
+      "short": "Check",
+      "description": "Machine: runs the checks",
+      "colour": "#2b5c86",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#2b5c86"], [1, 3, 30, 26, "#2b5c86"], [2, 2, 28, 28, "#2b5c86"], [6, 11, 2, 2, "#ffffff"], [8, 11, 2, 2, "#ffffff"],
+          [10, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"],
+          [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"], [12, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"],
+          [24, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [22, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"],
+          [18, 15, 2, 2, "#ffffff"], [20, 15, 2, 2, "#ffffff"], [16, 17, 2, 2, "#ffffff"], [22, 17, 2, 2, "#ffffff"],
+          [16, 19, 2, 2, "#ffffff"], [24, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "evidence": {
+      "name": "Evidence",
+      "short": "Evidence",
+      "description": "Machine: records proof",
+      "colour": "#565a80",
+      "sprite": {
+        "size": [32, 32],
+        "pixels": [
+          [3, 1, 26, 30, "#565a80"], [1, 3, 30, 26, "#565a80"], [2, 2, 28, 28, "#565a80"], [4, 11, 2, 2, "#ffffff"], [6, 11, 2, 2, "#ffffff"],
+          [8, 11, 2, 2, "#ffffff"], [10, 11, 2, 2, "#ffffff"], [12, 11, 2, 2, "#ffffff"], [4, 13, 2, 2, "#ffffff"], [4, 15, 2, 2, "#ffffff"],
+          [6, 15, 2, 2, "#ffffff"], [8, 15, 2, 2, "#ffffff"], [10, 15, 2, 2, "#ffffff"], [4, 17, 2, 2, "#ffffff"], [4, 19, 2, 2, "#ffffff"],
+          [6, 19, 2, 2, "#ffffff"], [8, 19, 2, 2, "#ffffff"], [10, 19, 2, 2, "#ffffff"], [12, 19, 2, 2, "#ffffff"], [16, 11, 2, 2, "#ffffff"],
+          [24, 11, 2, 2, "#ffffff"], [16, 13, 2, 2, "#ffffff"], [24, 13, 2, 2, "#ffffff"], [16, 15, 2, 2, "#ffffff"],
+          [24, 15, 2, 2, "#ffffff"], [18, 17, 2, 2, "#ffffff"], [22, 17, 2, 2, "#ffffff"], [20, 19, 2, 2, "#ffffff"]
+        ]
+      }
+    }
+  },
+  "scene": {
+    "flare": {"size": [16, 12], "pixels": [[7, 0, 2, 8, "#7d4300"], [7, 10, 2, 2, "#7d4300"]]},
+    "merged": {
+      "size": [16, 14],
+      "pixels": [
+        [2, 2, 12, 11, "#17653a"], [4, 7, 2, 2, "#ffffff"], [6, 9, 2, 2, "#ffffff"], [8, 7, 2, 2, "#ffffff"], [10, 5, 2, 2, "#ffffff"]
+      ]
+    },
+    "reverted": {
+      "size": [16, 14],
+      "pixels": [
+        [2, 2, 12, 11, "#a11226"], [5, 4, 2, 2, "#ffffff"], [9, 4, 2, 2, "#ffffff"], [7, 6, 2, 3, "#ffffff"], [5, 9, 2, 2, "#ffffff"],
+        [9, 9, 2, 2, "#ffffff"]
+      ]
+    },
+    "active": {
+      "size": [16, 14],
+      "pixels": [[2, 2, 12, 11, "#1b4f9c"], [6, 4, 2, 7, "#ffffff"], [8, 5, 2, 5, "#ffffff"], [10, 7, 1, 1, "#ffffff"]]
+    }
+  },
+  "css": "",
+  "motion": ""
+}

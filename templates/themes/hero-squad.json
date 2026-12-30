@@ -1,0 +1,461 @@
+{
+  "id": "hero-squad",
+  "name": "Hero Squad",
+  "description": "Pixel heroes at mission control, above a planet that fills with buildings.",
+  "scheme": "dark",
+  "original": "Every hero was drawn for this file from its job: a captain with a signal torch, a mapmaker with a map, a smith with a hammer, a guard with a lantern. No costume, emblem or name comes from a comic, film or game.",
+  "fonts": {
+    "body": "system-ui, \"Segoe UI\", sans-serif",
+    "heading": "pixel",
+    "display": "Impact, \"Arial Narrow\", sans-serif"
+  },
+  "backdrop": "radial-gradient(circle, #ffffff66 1px, transparent 1.5px) 0 0 / 97px 89px",
+  "colours": {
+    "space": "#0b1026",
+    "panel": "#151c3d",
+    "raised": "#1f2852",
+    "hover": "#2b3670",
+    "line": "#3d4a85",
+    "text": "#eef1ff",
+    "soft": "#b9c2ea",
+    "focus": "#ffffff",
+    "good": "#6fe09a",
+    "bad": "#ff8b8b",
+    "wait": "#ffd166",
+    "info": "#8cc8ff",
+    "gold": "#ffcf4a",
+    "silver": "#d3dae8",
+    "bronze": "#e09a62",
+    "none": "#8a95c4",
+    "calling": "#2c2747",
+    "call": "#3b3148",
+    "active": "#202a5c",
+    "alarm": "#571f33",
+    "alarm2": "#741a2c",
+    "ground": "#1c4a52",
+    "groundline": "#58a08f",
+    "region": "#245f5c",
+    "regiontext": "#d9f3ea",
+    "deep": "#0a0e22",
+    "ink": "#0a0e22",
+    "feed": "#0d1330",
+    "feeddot": "#27336b",
+    "commsline": "#7e8fe0",
+    "bar1": "#8f1622",
+    "bar2": "#c9252d",
+    "bar3": "#25358a",
+    "bartext": "#ffffff",
+    "accent": "#ffcf4a",
+    "accent2": "#f2b632",
+    "paper": "#ffffff",
+    "print": "#10163a",
+    "printsoft": "#3b4574",
+    "note": "#eef1ff",
+    "notetext": "#10163a"
+  },
+  "scenery": true,
+  "words": {
+    "project": "THE PLANET",
+    "module": "region",
+    "modules": "regions",
+    "job": "mission",
+    "jobs": "missions",
+    "title": "MISSION CONTROL",
+    "chat": "TEAM CHAT",
+    "notReady": "NOT READY FOR LAUNCH",
+    "stations": "FLIGHT DECK",
+    "health": "PLANET HEALTH",
+    "called": "CAPTAIN NEEDED",
+    "waiting": "WAITING FOR THE CAPTAIN",
+    "clear": "ALL CLEAR",
+    "merged": "built",
+    "revertedOne": "crater",
+    "revertedMany": "craters",
+    "active": "under way",
+    "between": "Between missions",
+    "view": "mission view",
+    "strength": "Shield strength",
+    "specReady": "The Cartographer holds up the map. Read the spec."
+  },
+  "states": {
+    "intake": {"icon": "▶", "label": "Intake"},
+    "module-context": {"icon": "▶", "label": "Scouting"},
+    "spec-writer": {"icon": "▶", "label": "Writing the spec"},
+    "spec-review": {"icon": "✎", "label": "Spec waits for you"},
+    "builder": {"icon": "▶", "label": "Building"},
+    "gate": {"icon": "▶", "label": "In the gate"},
+    "evidence": {"icon": "▶", "label": "Recording proof"},
+    "review": {"icon": "▶", "label": "In review"},
+    "approver": {"icon": "▶", "label": "Being decided"},
+    "needs-human": {"icon": "⚑", "label": "Needs you"},
+    "ready": {"icon": "✔", "label": "Ready to approve"},
+    "merged": {"icon": "✔", "label": "Merged"},
+    "rejected": {"icon": "■", "label": "Rejected"},
+    "reverted": {"icon": "✖", "label": "Reverted"},
+    "reworked": {"icon": "✔", "label": "Merged after rework"}
+  },
+  "roles": {
+    "you": {
+      "name": "Captain",
+      "short": "Captain",
+      "description": "You",
+      "colour": "#7fb0ff",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [6, 23, 5, 20, "#8e2b3f"], [25, 23, 5, 20, "#8e2b3f"], [5, 28, 2, 16, "#8e2b3f"], [29, 28, 2, 16, "#8e2b3f"],
+          [9, 24, 18, 18, "#5c1828"], [16, 22, 4, 1, "#8d5a3b"], [11, 23, 14, 10, "#24418f"], [22, 24, 3, 9, "#182c66"],
+          [8, 23, 3, 2, "#24418f"], [25, 23, 3, 2, "#24418f"], [7, 24, 4, 8, "#24418f"], [25, 24, 4, 8, "#24418f"], [27, 25, 2, 7, "#182c66"],
+          [11, 25, 1, 8, "#182c66"], [7, 31, 4, 5, "#e9e2cf"], [25, 31, 4, 5, "#e9e2cf"], [11, 33, 14, 2, "#e8b83f"],
+          [12, 35, 5, 7, "#e9e2cf"], [19, 35, 5, 7, "#e9e2cf"], [17, 35, 2, 6, "#182c66"], [11, 41, 6, 4, "#1a1c2a"],
+          [19, 41, 6, 4, "#1a1c2a"], [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [8, 22, 4, 2, "#e8b83f"], [24, 22, 4, 2, "#e8b83f"],
+          [17, 24, 2, 8, "#e8b83f"], [14, 25, 1, 1, "#e8b83f"], [21, 25, 1, 1, "#e8b83f"], [14, 28, 1, 1, "#e8b83f"],
+          [21, 28, 1, 1, "#e8b83f"], [13, 10, 10, 1, "#8d5a3b"], [12, 11, 12, 9, "#8d5a3b"], [13, 20, 10, 1, "#8d5a3b"],
+          [14, 21, 8, 1, "#8d5a3b"], [22, 12, 2, 8, "#6d432a"], [21, 20, 2, 1, "#6d432a"], [14, 15, 3, 1, "#ffffff"],
+          [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#2a1a12"], [20, 15, 1, 1, "#2a1a12"], [16, 19, 4, 1, "#5d2f22"],
+          [12, 11, 1, 6, "#2a1a12"], [23, 11, 1, 6, "#2a1a12"], [11, 7, 14, 4, "#1a2c66"], [12, 5, 12, 2, "#24418f"],
+          [10, 11, 16, 1, "#0b0d18"], [16, 7, 4, 3, "#e8b83f"], [17, 8, 2, 1, "#fff3c0"], [29, 20, 2, 18, "#7a4a2a"],
+          [28, 14, 4, 5, "#ff9f43"], [29, 12, 2, 3, "#ffd166"], [29, 16, 2, 2, "#ffffff"]
+        ]
+      }
+    },
+    "control": {
+      "name": "Mission Control",
+      "short": "Control",
+      "description": "Moves the jobs along",
+      "colour": "#b8c0d8",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#c98f62"], [11, 23, 14, 10, "#4a5a9c"], [22, 24, 3, 9, "#2c3870"], [8, 23, 3, 2, "#4a5a9c"],
+          [25, 23, 3, 2, "#4a5a9c"], [7, 24, 4, 8, "#4a5a9c"], [25, 24, 4, 8, "#4a5a9c"], [27, 25, 2, 7, "#2c3870"], [11, 25, 1, 8, "#2c3870"],
+          [7, 31, 4, 5, "#c98f62"], [25, 31, 4, 5, "#c98f62"], [11, 33, 14, 2, "#2c3870"], [12, 35, 5, 7, "#333c66"],
+          [19, 35, 5, 7, "#333c66"], [17, 35, 2, 6, "#2c3870"], [11, 41, 6, 4, "#1a1d30"], [19, 41, 6, 4, "#1a1d30"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [13, 24, 10, 1, "#8cc8ff"], [14, 27, 3, 2, "#6fe09a"],
+          [19, 27, 3, 2, "#ffd166"], [13, 10, 10, 1, "#c98f62"], [12, 11, 12, 9, "#c98f62"], [13, 20, 10, 1, "#c98f62"],
+          [14, 21, 8, 1, "#c98f62"], [22, 12, 2, 8, "#a56f46"], [21, 20, 2, 1, "#a56f46"], [14, 15, 3, 1, "#ffffff"],
+          [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#3b2a22"], [20, 15, 1, 1, "#3b2a22"], [16, 19, 4, 1, "#8a4b3c"],
+          [12, 8, 12, 4, "#dfe6ff"], [15, 5, 6, 3, "#dfe6ff"], [16, 4, 4, 1, "#b9c4ea"], [11, 13, 2, 5, "#2c3870"], [23, 13, 2, 5, "#2c3870"],
+          [12, 7, 12, 1, "#2c3870"], [12, 18, 1, 2, "#2c3870"], [13, 20, 3, 1, "#8cc8ff"], [4, 26, 9, 9, "#0b0d18"], [5, 27, 7, 7, "#1f3d5c"],
+          [6, 28, 5, 1, "#6fe09a"], [6, 30, 3, 1, "#8cc8ff"], [6, 32, 4, 1, "#ffd166"]
+        ]
+      }
+    },
+    "module-context": {
+      "name": "Scout",
+      "short": "Scout",
+      "description": "Finds the patterns",
+      "colour": "#6fe09a",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [8, 24, 20, 13, "#8a5a34"], [8, 22, 20, 3, "#b98a5c"], [16, 22, 4, 1, "#e6b58c"], [11, 23, 14, 10, "#3f8f5c"],
+          [22, 24, 3, 9, "#235c39"], [8, 23, 3, 2, "#3f8f5c"], [25, 23, 3, 2, "#3f8f5c"], [7, 24, 4, 8, "#3f8f5c"], [25, 24, 4, 8, "#3f8f5c"],
+          [27, 25, 2, 7, "#235c39"], [11, 25, 1, 8, "#235c39"], [7, 31, 4, 5, "#e6b58c"], [25, 31, 4, 5, "#e6b58c"],
+          [11, 33, 14, 2, "#8a5a34"], [12, 35, 5, 7, "#b9a57a"], [19, 35, 5, 7, "#b9a57a"], [17, 35, 2, 6, "#235c39"],
+          [11, 41, 6, 4, "#5c3a22"], [19, 41, 6, 4, "#5c3a22"], [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"],
+          [12, 23, 2, 10, "#8a5a34"], [22, 23, 2, 10, "#8a5a34"], [15, 23, 6, 2, "#ffd166"], [13, 10, 10, 1, "#e6b58c"],
+          [12, 11, 12, 9, "#e6b58c"], [13, 20, 10, 1, "#e6b58c"], [14, 21, 8, 1, "#e6b58c"], [22, 12, 2, 8, "#c9946a"],
+          [21, 20, 2, 1, "#c9946a"], [14, 15, 3, 1, "#ffffff"], [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#2f6b45"],
+          [20, 15, 1, 1, "#2f6b45"], [16, 19, 4, 1, "#8a4b3c"], [13, 17, 1, 1, "#c97a5a"], [22, 17, 1, 1, "#c97a5a"],
+          [8, 10, 20, 2, "#2f6b45"], [12, 5, 12, 5, "#3f8f5c"], [12, 9, 12, 1, "#ffd166"], [22, 3, 2, 4, "#ff8b6b"], [31, 8, 1, 37, "#8a5a34"],
+          [25, 8, 6, 4, "#ff8b6b"], [4, 32, 3, 3, "#8cc8ff"], [4, 35, 3, 1, "#c4ccdf"]
+        ]
+      }
+    },
+    "spec-writer": {
+      "name": "Cartographer",
+      "short": "Cartographer",
+      "description": "Draws the spec",
+      "colour": "#c79bff",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#6f4630"], [11, 23, 14, 10, "#8a5bb8"], [22, 24, 3, 9, "#5a3580"], [8, 23, 3, 2, "#8a5bb8"],
+          [25, 23, 3, 2, "#8a5bb8"], [7, 24, 4, 8, "#8a5bb8"], [25, 24, 4, 8, "#8a5bb8"], [27, 25, 2, 7, "#5a3580"], [11, 25, 1, 8, "#5a3580"],
+          [7, 31, 4, 5, "#6f4630"], [25, 31, 4, 5, "#6f4630"], [11, 33, 14, 2, "#e8b83f"], [12, 35, 5, 7, "#5a3580"],
+          [19, 35, 5, 7, "#5a3580"], [17, 35, 2, 6, "#5a3580"], [11, 41, 6, 4, "#3a2350"], [19, 41, 6, 4, "#3a2350"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [11, 35, 14, 7, "#8a5bb8"], [17, 35, 2, 7, "#5a3580"],
+          [12, 23, 12, 2, "#c9a7ea"], [13, 10, 10, 1, "#6f4630"], [12, 11, 12, 9, "#6f4630"], [13, 20, 10, 1, "#6f4630"],
+          [14, 21, 8, 1, "#6f4630"], [22, 12, 2, 8, "#553322"], [21, 20, 2, 1, "#553322"], [14, 15, 3, 1, "#ffffff"],
+          [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#1c1210"], [20, 15, 1, 1, "#1c1210"], [16, 19, 4, 1, "#3d1d16"],
+          [13, 14, 4, 1, "#e8b83f"], [19, 14, 4, 1, "#e8b83f"], [13, 16, 4, 1, "#e8b83f"], [19, 16, 4, 1, "#e8b83f"],
+          [13, 15, 1, 1, "#e8b83f"], [22, 15, 1, 1, "#e8b83f"], [10, 7, 15, 4, "#5a3580"], [9, 9, 4, 3, "#5a3580"], [12, 6, 10, 1, "#7a4da6"],
+          [23, 2, 1, 5, "#ffd166"], [24, 1, 1, 4, "#ffd166"], [4, 26, 28, 12, "#f3e3b8"], [3, 25, 2, 14, "#c4a15c"],
+          [31, 25, 2, 14, "#c4a15c"], [7, 29, 4, 1, "#b3324a"], [11, 30, 3, 1, "#b3324a"], [14, 31, 1, 3, "#b3324a"],
+          [15, 34, 5, 1, "#b3324a"], [20, 29, 6, 4, "#8fc7a0"], [25, 34, 3, 2, "#8cb8e0"], [22, 35, 1, 1, "#b3324a"]
+        ]
+      }
+    },
+    "builder": {
+      "name": "Forge",
+      "short": "Forge",
+      "description": "Builds it",
+      "colour": "#ffab5c",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#d9a07a"], [11, 23, 14, 10, "#7b8494"], [22, 24, 3, 9, "#565e6e"], [8, 23, 3, 2, "#d9a07a"],
+          [25, 23, 3, 2, "#d9a07a"], [7, 24, 4, 8, "#d9a07a"], [25, 24, 4, 8, "#d9a07a"], [27, 25, 2, 7, "#565e6e"], [11, 25, 1, 8, "#565e6e"],
+          [7, 31, 4, 5, "#5c4335"], [25, 31, 4, 5, "#5c4335"], [11, 33, 14, 2, "#5c4335"], [12, 35, 5, 7, "#4a4f63"],
+          [19, 35, 5, 7, "#4a4f63"], [17, 35, 2, 6, "#565e6e"], [11, 41, 6, 4, "#33241b"], [19, 41, 6, 4, "#33241b"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [12, 25, 12, 15, "#8a5230"], [13, 26, 10, 1, "#b0713f"],
+          [14, 31, 8, 4, "#6d3d20"], [13, 23, 1, 3, "#8a5230"], [22, 23, 1, 3, "#8a5230"], [13, 10, 10, 1, "#d9a07a"],
+          [12, 11, 12, 9, "#d9a07a"], [13, 20, 10, 1, "#d9a07a"], [14, 21, 8, 1, "#d9a07a"], [22, 12, 2, 8, "#b87f5a"],
+          [21, 20, 2, 1, "#b87f5a"], [14, 15, 3, 1, "#ffffff"], [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#3b2a22"],
+          [20, 15, 1, 1, "#3b2a22"], [16, 19, 4, 1, "#8a4b3c"], [13, 18, 10, 4, "#6b2f1c"], [16, 19, 4, 1, "#d98a72"],
+          [11, 8, 14, 4, "#39415f"], [12, 6, 12, 2, "#4d5780"], [14, 9, 8, 2, "#8ef0ff"], [4, 14, 2, 22, "#8f5e38"], [0, 10, 10, 6, "#aeb9d2"],
+          [0, 14, 10, 2, "#6f7b99"], [31, 39, 1, 1, "#ffd166"], [30, 35, 1, 1, "#ff9f43"], [33, 36, 1, 1, "#ffd166"]
+        ]
+      }
+    },
+    "security-reviewer": {
+      "name": "Sentinel",
+      "short": "Sentinel",
+      "description": "Reviews security",
+      "colour": "#7fd0e8",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [6, 23, 5, 20, "#22506b"], [25, 23, 5, 20, "#22506b"], [5, 28, 2, 16, "#22506b"], [29, 28, 2, 16, "#22506b"],
+          [9, 24, 18, 18, "#16364a"], [16, 22, 4, 1, "#5a6782"], [11, 23, 14, 10, "#8593ad"], [22, 24, 3, 9, "#5a6782"],
+          [8, 23, 3, 2, "#8593ad"], [25, 23, 3, 2, "#8593ad"], [7, 24, 4, 8, "#8593ad"], [25, 24, 4, 8, "#8593ad"], [27, 25, 2, 7, "#5a6782"],
+          [11, 25, 1, 8, "#5a6782"], [7, 31, 4, 5, "#4a556d"], [25, 31, 4, 5, "#4a556d"], [11, 33, 14, 2, "#22506b"],
+          [12, 35, 5, 7, "#6a7690"], [19, 35, 5, 7, "#6a7690"], [17, 35, 2, 6, "#5a6782"], [11, 41, 6, 4, "#39425a"],
+          [19, 41, 6, 4, "#39425a"], [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [14, 25, 8, 6, "#22506b"],
+          [17, 26, 2, 4, "#ffd166"], [13, 10, 10, 1, "#8593ad"], [12, 11, 12, 9, "#8593ad"], [13, 20, 10, 1, "#8593ad"],
+          [14, 21, 8, 1, "#8593ad"], [22, 12, 2, 8, "#5a6782"], [21, 20, 2, 1, "#5a6782"], [13, 14, 10, 3, "#0b0d18"],
+          [17, 17, 2, 4, "#0b0d18"], [11, 12, 14, 1, "#b8c4da"], [14, 15, 2, 1, "#8ef0ff"], [20, 15, 2, 1, "#8ef0ff"],
+          [16, 4, 4, 6, "#e06a4a"], [18, 2, 5, 4, "#e06a4a"], [22, 3, 3, 3, "#b84a30"], [3, 26, 7, 1, "#6f7b99"], [3, 27, 1, 3, "#6f7b99"],
+          [9, 27, 1, 3, "#6f7b99"], [2, 30, 9, 9, "#39425a"], [4, 31, 5, 7, "#ffd166"], [5, 33, 3, 3, "#ffffff"]
+        ]
+      }
+    },
+    "code-reviewer": {
+      "name": "Inspector",
+      "short": "Inspector",
+      "description": "Reviews the code",
+      "colour": "#66ddd0",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#f0c8a0"], [11, 23, 14, 10, "#2f8f8f"], [22, 24, 3, 9, "#175454"], [8, 23, 3, 2, "#2f8f8f"],
+          [25, 23, 3, 2, "#2f8f8f"], [7, 24, 4, 8, "#2f8f8f"], [25, 24, 4, 8, "#2f8f8f"], [27, 25, 2, 7, "#175454"], [11, 25, 1, 8, "#175454"],
+          [7, 31, 4, 5, "#f0c8a0"], [25, 31, 4, 5, "#f0c8a0"], [11, 33, 14, 2, "#175454"], [12, 35, 5, 7, "#4a4048"],
+          [19, 35, 5, 7, "#4a4048"], [17, 35, 2, 6, "#175454"], [11, 41, 6, 4, "#3a2a22"], [19, 41, 6, 4, "#3a2a22"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [11, 35, 5, 6, "#2f8f8f"], [20, 35, 5, 6, "#2f8f8f"],
+          [15, 23, 6, 9, "#e9e2cf"], [17, 24, 2, 7, "#b3324a"], [13, 23, 2, 8, "#3fb0ac"], [21, 23, 2, 8, "#3fb0ac"],
+          [13, 10, 10, 1, "#f0c8a0"], [12, 11, 12, 9, "#f0c8a0"], [13, 20, 10, 1, "#f0c8a0"], [14, 21, 8, 1, "#f0c8a0"],
+          [22, 12, 2, 8, "#d2a47c"], [21, 20, 2, 1, "#d2a47c"], [14, 15, 3, 1, "#ffffff"], [19, 15, 3, 1, "#ffffff"],
+          [15, 15, 1, 1, "#175454"], [20, 15, 1, 1, "#175454"], [16, 19, 4, 1, "#8a4b3c"], [13, 18, 10, 1, "#a9703f"],
+          [11, 8, 14, 3, "#7a5a3c"], [12, 6, 12, 2, "#94714e"], [9, 11, 12, 1, "#5c4128"], [27, 19, 1, 1, "#e8b83f"],
+          [28, 19, 1, 1, "#e8b83f"], [29, 19, 1, 1, "#e8b83f"], [30, 19, 1, 1, "#e8b83f"], [31, 19, 1, 1, "#e8b83f"],
+          [26, 20, 1, 1, "#e8b83f"], [32, 20, 1, 1, "#e8b83f"], [25, 21, 1, 1, "#e8b83f"], [33, 21, 1, 1, "#e8b83f"],
+          [24, 22, 1, 1, "#e8b83f"], [34, 22, 1, 1, "#e8b83f"], [24, 23, 1, 1, "#e8b83f"], [34, 23, 1, 1, "#e8b83f"],
+          [24, 24, 1, 1, "#e8b83f"], [34, 24, 1, 1, "#e8b83f"], [24, 25, 1, 1, "#e8b83f"], [34, 25, 1, 1, "#e8b83f"],
+          [24, 26, 1, 1, "#e8b83f"], [34, 26, 1, 1, "#e8b83f"], [25, 27, 1, 1, "#e8b83f"], [33, 27, 1, 1, "#e8b83f"],
+          [26, 28, 1, 1, "#e8b83f"], [32, 28, 1, 1, "#e8b83f"], [27, 29, 1, 1, "#e8b83f"], [28, 29, 1, 1, "#e8b83f"],
+          [29, 29, 1, 1, "#e8b83f"], [30, 29, 1, 1, "#e8b83f"], [31, 29, 1, 1, "#e8b83f"], [26, 21, 6, 1, "#bdeaf5"],
+          [26, 22, 6, 1, "#bdeaf5"], [25, 23, 8, 1, "#bdeaf5"], [25, 24, 8, 1, "#bdeaf5"], [25, 25, 8, 1, "#bdeaf5"],
+          [26, 26, 6, 1, "#bdeaf5"], [26, 27, 6, 1, "#bdeaf5"], [27, 22, 2, 1, "#ffffff"], [28, 30, 2, 8, "#8a5a34"]
+        ]
+      }
+    },
+    "approver": {
+      "name": "Commander",
+      "short": "Commander",
+      "description": "Decides",
+      "colour": "#ff8fa3",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#5e3a28"], [11, 23, 14, 10, "#a83a52"], [22, 24, 3, 9, "#742438"], [8, 23, 3, 2, "#a83a52"],
+          [25, 23, 3, 2, "#a83a52"], [7, 24, 4, 8, "#a83a52"], [25, 24, 4, 8, "#a83a52"], [27, 25, 2, 7, "#742438"], [11, 25, 1, 8, "#742438"],
+          [7, 31, 4, 5, "#ffffff"], [25, 31, 4, 5, "#ffffff"], [11, 33, 14, 2, "#e8b83f"], [12, 35, 5, 7, "#22182b"],
+          [19, 35, 5, 7, "#22182b"], [17, 35, 2, 6, "#742438"], [11, 41, 6, 4, "#22182b"], [19, 41, 6, 4, "#22182b"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [7, 22, 5, 2, "#e8b83f"], [24, 22, 5, 2, "#e8b83f"], [12, 24, 3, 2, "#e8b83f"],
+          [13, 25, 3, 2, "#e8b83f"], [14, 26, 3, 2, "#e8b83f"], [15, 27, 3, 2, "#e8b83f"], [16, 28, 3, 2, "#e8b83f"],
+          [17, 29, 3, 2, "#e8b83f"], [18, 30, 3, 2, "#e8b83f"], [19, 31, 3, 2, "#e8b83f"], [20, 32, 3, 2, "#e8b83f"],
+          [13, 29, 2, 2, "#ffd166"], [13, 26, 2, 1, "#8cc8ff"], [13, 10, 10, 1, "#5e3a28"], [12, 11, 12, 9, "#5e3a28"],
+          [13, 20, 10, 1, "#5e3a28"], [14, 21, 8, 1, "#5e3a28"], [22, 12, 2, 8, "#472a1c"], [21, 20, 2, 1, "#472a1c"],
+          [14, 15, 3, 1, "#ffffff"], [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#1c1210"], [20, 15, 1, 1, "#1c1210"],
+          [16, 19, 4, 1, "#8a4b3c"], [12, 9, 12, 3, "#d5d9e6"], [13, 8, 10, 1, "#eef1f8"], [13, 18, 10, 4, "#d5d9e6"],
+          [16, 19, 4, 1, "#8a4b3c"], [14, 22, 8, 2, "#d5d9e6"], [12, 11, 1, 8, "#d5d9e6"], [23, 11, 1, 8, "#d5d9e6"],
+          [27, 28, 8, 4, "#8f5e38"], [28, 27, 1, 6, "#e8b83f"], [33, 27, 1, 6, "#e8b83f"], [30, 32, 2, 8, "#a9774a"]
+        ]
+      }
+    },
+    "architect": {
+      "name": "Architect",
+      "short": "Architect",
+      "description": "Reviews the modules",
+      "colour": "#a9b8ff",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#7d5038"], [11, 23, 14, 10, "#c4ccdf"], [22, 24, 3, 9, "#8e99b8"], [8, 23, 3, 2, "#c4ccdf"],
+          [25, 23, 3, 2, "#c4ccdf"], [7, 24, 4, 8, "#c4ccdf"], [25, 24, 4, 8, "#c4ccdf"], [27, 25, 2, 7, "#8e99b8"], [11, 25, 1, 8, "#8e99b8"],
+          [7, 31, 4, 5, "#7d5038"], [25, 31, 4, 5, "#7d5038"], [11, 33, 14, 2, "#4a5a9c"], [12, 35, 5, 7, "#4a5a9c"],
+          [19, 35, 5, 7, "#4a5a9c"], [17, 35, 2, 6, "#8e99b8"], [11, 41, 6, 4, "#3a405c"], [19, 41, 6, 4, "#3a405c"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [15, 23, 6, 10, "#4a5a9c"], [17, 24, 2, 7, "#ffd166"],
+          [13, 10, 10, 1, "#7d5038"], [12, 11, 12, 9, "#7d5038"], [13, 20, 10, 1, "#7d5038"], [14, 21, 8, 1, "#7d5038"],
+          [22, 12, 2, 8, "#603a27"], [21, 20, 2, 1, "#603a27"], [14, 15, 3, 1, "#ffffff"], [19, 15, 3, 1, "#ffffff"],
+          [15, 15, 1, 1, "#1c1210"], [20, 15, 1, 1, "#1c1210"], [16, 19, 4, 1, "#8a4b3c"], [12, 12, 1, 7, "#22182b"],
+          [23, 12, 1, 7, "#22182b"], [11, 8, 14, 3, "#f0a030"], [13, 5, 10, 3, "#ffbe55"], [17, 4, 2, 6, "#fff0c0"],
+          [10, 11, 16, 1, "#c47c18"], [2, 30, 12, 10, "#2d5fa8"], [3, 31, 10, 8, "#3f7ac8"], [4, 33, 8, 1, "#d8e8ff"],
+          [6, 32, 1, 6, "#d8e8ff"], [9, 34, 3, 3, "#d8e8ff"], [31, 18, 1, 20, "#e8b83f"], [30, 37, 5, 1, "#e8b83f"], [32, 20, 1, 1, "#a9791f"],
+          [32, 21, 1, 1, "#a9791f"], [32, 22, 1, 1, "#a9791f"], [32, 23, 1, 1, "#a9791f"], [32, 24, 1, 1, "#a9791f"],
+          [32, 25, 1, 1, "#a9791f"], [33, 26, 1, 1, "#a9791f"], [33, 27, 1, 1, "#a9791f"], [33, 28, 1, 1, "#a9791f"],
+          [33, 29, 1, 1, "#a9791f"], [33, 30, 1, 1, "#a9791f"], [33, 31, 1, 1, "#a9791f"], [34, 32, 1, 1, "#a9791f"],
+          [34, 33, 1, 1, "#a9791f"], [34, 34, 1, 1, "#a9791f"], [34, 35, 1, 1, "#a9791f"], [34, 36, 1, 1, "#a9791f"]
+        ]
+      }
+    },
+    "backlog-writer": {
+      "name": "Quartermaster",
+      "short": "Quartermaster",
+      "description": "Splits big work",
+      "colour": "#ffd166",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#f0c8a0"], [11, 23, 14, 10, "#5d7f9e"], [22, 24, 3, 9, "#3f5a74"], [8, 23, 3, 2, "#5d7f9e"],
+          [25, 23, 3, 2, "#5d7f9e"], [7, 24, 4, 8, "#5d7f9e"], [25, 24, 4, 8, "#5d7f9e"], [27, 25, 2, 7, "#3f5a74"], [11, 25, 1, 8, "#3f5a74"],
+          [7, 31, 4, 5, "#f0c8a0"], [25, 31, 4, 5, "#f0c8a0"], [11, 33, 14, 2, "#7a5a22"], [12, 35, 5, 7, "#c99a2c"],
+          [19, 35, 5, 7, "#c99a2c"], [17, 35, 2, 6, "#3f5a74"], [11, 41, 6, 4, "#4a3420"], [19, 41, 6, 4, "#4a3420"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [13, 27, 10, 8, "#c99a2c"], [13, 23, 2, 5, "#c99a2c"],
+          [21, 23, 2, 5, "#c99a2c"], [13, 10, 10, 1, "#f0c8a0"], [12, 11, 12, 9, "#f0c8a0"], [13, 20, 10, 1, "#f0c8a0"],
+          [14, 21, 8, 1, "#f0c8a0"], [22, 12, 2, 8, "#d2a47c"], [21, 20, 2, 1, "#d2a47c"], [14, 15, 3, 1, "#ffffff"],
+          [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#3f5a74"], [20, 15, 1, 1, "#3f5a74"], [16, 19, 4, 1, "#8a4b3c"],
+          [12, 9, 12, 3, "#c4582c"], [11, 11, 2, 6, "#c4582c"], [23, 11, 2, 10, "#c4582c"], [24, 20, 2, 5, "#a34420"],
+          [13, 8, 10, 1, "#e0743f"], [13, 17, 2, 1, "#e8a080"], [21, 17, 2, 1, "#e8a080"], [8, 28, 20, 13, "#a9774a"],
+          [8, 28, 20, 2, "#c99566"], [8, 39, 20, 2, "#8a5a34"], [8, 28, 2, 13, "#8a5a34"], [26, 28, 2, 13, "#8a5a34"],
+          [14, 33, 8, 3, "#f3e3b8"], [15, 34, 6, 1, "#5c4335"]
+        ]
+      }
+    },
+    "note-writer": {
+      "name": "Analyst",
+      "short": "Analyst",
+      "description": "Explains failures",
+      "colour": "#a8e07a",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#c98f62"], [11, 23, 14, 10, "#e4e9f4"], [22, 24, 3, 9, "#b3bdd4"], [8, 23, 3, 2, "#e4e9f4"],
+          [25, 23, 3, 2, "#e4e9f4"], [7, 24, 4, 8, "#e4e9f4"], [25, 24, 4, 8, "#e4e9f4"], [27, 25, 2, 7, "#b3bdd4"], [11, 25, 1, 8, "#b3bdd4"],
+          [7, 31, 4, 5, "#c98f62"], [25, 31, 4, 5, "#c98f62"], [11, 33, 14, 2, "#b3bdd4"], [12, 35, 5, 7, "#5b6b3c"],
+          [19, 35, 5, 7, "#5b6b3c"], [17, 35, 2, 6, "#b3bdd4"], [11, 41, 6, 4, "#3a405c"], [19, 41, 6, 4, "#3a405c"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [11, 35, 5, 6, "#e4e9f4"], [20, 35, 5, 6, "#e4e9f4"],
+          [16, 23, 4, 10, "#7a9a48"], [20, 27, 3, 1, "#8cc8ff"], [21, 25, 1, 2, "#b3324a"], [13, 10, 10, 1, "#c98f62"],
+          [12, 11, 12, 9, "#c98f62"], [13, 20, 10, 1, "#c98f62"], [14, 21, 8, 1, "#c98f62"], [22, 12, 2, 8, "#a56f46"],
+          [21, 20, 2, 1, "#a56f46"], [12, 8, 12, 3, "#3b2a22"], [11, 9, 2, 5, "#3b2a22"], [23, 9, 2, 5, "#3b2a22"], [15, 7, 3, 1, "#3b2a22"],
+          [20, 7, 2, 1, "#3b2a22"], [17, 15, 2, 1, "#39415f"], [16, 19, 4, 1, "#8a4b3c"], [13, 13, 4, 4, "#39415f"], [19, 13, 4, 4, "#39415f"],
+          [14, 14, 2, 2, "#e4fbff"], [20, 14, 2, 2, "#e4fbff"], [3, 27, 10, 11, "#5a3580"], [4, 28, 8, 9, "#ffffff"], [5, 30, 6, 1, "#8a95c4"],
+          [5, 32, 6, 1, "#8a95c4"], [5, 34, 3, 1, "#ff8b6b"], [29, 26, 1, 9, "#ffd166"], [29, 35, 1, 1, "#0b0d18"]
+        ]
+      }
+    },
+    "gardener": {
+      "name": "Weeder",
+      "short": "Weeder",
+      "description": "Finds dead code",
+      "colour": "#c5d96b",
+      "sprite": {
+        "size": [36, 46],
+        "face": [8, 3, 20, 20],
+        "pixels": [
+          [16, 22, 4, 1, "#a86f4a"], [11, 23, 14, 10, "#e07a5a"], [22, 24, 3, 9, "#b3583c"], [8, 23, 3, 2, "#e07a5a"],
+          [25, 23, 3, 2, "#e07a5a"], [7, 24, 4, 8, "#e07a5a"], [25, 24, 4, 8, "#e07a5a"], [27, 25, 2, 7, "#b3583c"], [11, 25, 1, 8, "#b3583c"],
+          [7, 31, 4, 5, "#8a5a34"], [25, 31, 4, 5, "#8a5a34"], [11, 33, 14, 2, "#3d5a8a"], [12, 35, 5, 7, "#4d6fa5"],
+          [19, 35, 5, 7, "#4d6fa5"], [17, 35, 2, 6, "#b3583c"], [11, 41, 6, 4, "#4a6a3a"], [19, 41, 6, 4, "#4a6a3a"],
+          [11, 45, 7, 1, "#0b0d18"], [18, 45, 7, 1, "#0b0d18"], [13, 26, 10, 9, "#4d6fa5"], [15, 28, 6, 3, "#3d5a8a"],
+          [13, 23, 2, 4, "#4d6fa5"], [21, 23, 2, 4, "#4d6fa5"], [13, 10, 10, 1, "#a86f4a"], [12, 11, 12, 9, "#a86f4a"],
+          [13, 20, 10, 1, "#a86f4a"], [14, 21, 8, 1, "#a86f4a"], [22, 12, 2, 8, "#855433"], [21, 20, 2, 1, "#855433"],
+          [14, 15, 3, 1, "#ffffff"], [19, 15, 3, 1, "#ffffff"], [15, 15, 1, 1, "#33401c"], [20, 15, 1, 1, "#33401c"],
+          [16, 19, 4, 1, "#8a4b3c"], [7, 10, 22, 2, "#e8c86a"], [12, 6, 12, 4, "#e8c86a"], [12, 9, 12, 1, "#b3583c"],
+          [13, 5, 10, 1, "#f5dc92"], [31, 10, 1, 35, "#8f5e38"], [27, 8, 6, 2, "#aeb9d2"], [27, 10, 1, 2, "#6f7b99"], [4, 30, 1, 8, "#6cc24a"],
+          [2, 28, 3, 2, "#8be05f"], [5, 31, 3, 2, "#6cc24a"], [2, 33, 2, 2, "#6cc24a"], [4, 38, 1, 3, "#a9774a"]
+        ]
+      }
+    },
+    "gate": {
+      "name": "Shield",
+      "short": "Shield",
+      "description": "Machine: runs the checks",
+      "colour": "#8cc8ff",
+      "sprite": {
+        "size": [36, 46],
+        "pixels": [
+          [6, 40, 24, 5, "#525e8f"], [4, 44, 28, 2, "#0b0d18"], [9, 36, 18, 4, "#6f7b99"], [8, 41, 3, 2, "#ffd166"], [13, 41, 3, 2, "#6fe09a"],
+          [18, 41, 10, 1, "#39415f"], [5, 6, 26, 14, "#3a7fc4"], [6, 20, 24, 5, "#3a7fc4"], [8, 25, 20, 4, "#3a7fc4"],
+          [11, 29, 14, 3, "#3a7fc4"], [14, 32, 8, 3, "#3a7fc4"], [7, 8, 22, 12, "#8cc8ff"], [8, 20, 20, 4, "#8cc8ff"],
+          [10, 24, 16, 4, "#8cc8ff"], [13, 28, 10, 3, "#8cc8ff"], [16, 31, 4, 2, "#8cc8ff"], [9, 10, 4, 9, "#d8efff"],
+          [10, 19, 3, 4, "#d8efff"], [21, 12, 2, 2, "#ffffff"], [13, 19, 2, 2, "#174a7a"], [14, 20, 2, 2, "#174a7a"],
+          [15, 21, 2, 2, "#174a7a"], [16, 22, 2, 2, "#174a7a"], [17, 23, 2, 2, "#174a7a"], [18, 22, 2, 2, "#174a7a"],
+          [19, 21, 2, 2, "#174a7a"], [20, 20, 2, 2, "#174a7a"], [21, 19, 2, 2, "#174a7a"], [22, 18, 2, 2, "#174a7a"],
+          [23, 17, 2, 2, "#174a7a"], [24, 16, 2, 2, "#174a7a"], [25, 15, 2, 2, "#174a7a"]
+        ]
+      }
+    },
+    "evidence": {
+      "name": "Lens",
+      "short": "Lens",
+      "description": "Machine: records proof",
+      "colour": "#9fd8ff",
+      "sprite": {
+        "size": [36, 46],
+        "pixels": [
+          [1, 10, 11, 1, "#dfe6ff"], [24, 10, 11, 1, "#dfe6ff"], [6, 11, 1, 5, "#6f7b99"], [29, 11, 1, 5, "#6f7b99"], [6, 16, 5, 2, "#6f7b99"],
+          [25, 16, 5, 2, "#6f7b99"], [8, 14, 20, 15, "#7d8bb0"], [8, 14, 20, 2, "#a5b1d0"], [8, 27, 20, 2, "#566185"],
+          [25, 17, 2, 2, "#ff8b8b"], [15, 17, 6, 1, "#0b0d18"], [14, 18, 8, 1, "#0b0d18"], [13, 19, 10, 1, "#0b0d18"],
+          [12, 20, 12, 1, "#0b0d18"], [12, 21, 12, 1, "#0b0d18"], [12, 22, 12, 1, "#0b0d18"], [12, 23, 12, 1, "#0b0d18"],
+          [12, 24, 12, 1, "#0b0d18"], [13, 25, 10, 1, "#0b0d18"], [14, 26, 8, 1, "#0b0d18"], [15, 27, 6, 1, "#0b0d18"],
+          [15, 18, 6, 1, "#2f6fa8"], [14, 19, 8, 1, "#2f6fa8"], [13, 20, 10, 1, "#2f6fa8"], [13, 21, 10, 1, "#2f6fa8"],
+          [13, 22, 10, 1, "#2f6fa8"], [13, 23, 10, 1, "#2f6fa8"], [13, 24, 10, 1, "#2f6fa8"], [14, 25, 8, 1, "#2f6fa8"],
+          [15, 26, 6, 1, "#2f6fa8"], [16, 20, 4, 1, "#8cc8ff"], [15, 21, 6, 1, "#8cc8ff"], [15, 22, 6, 1, "#8cc8ff"],
+          [15, 23, 6, 1, "#8cc8ff"], [16, 24, 4, 1, "#8cc8ff"], [16, 20, 2, 2, "#ffffff"], [11, 29, 2, 4, "#dfe6ff"],
+          [23, 29, 2, 4, "#dfe6ff"], [17, 30, 2, 2, "#ffd166"], [15, 33, 6, 3, "#ffd16699"], [13, 36, 10, 4, "#ffd16666"],
+          [10, 40, 16, 5, "#ffd16633"]
+        ]
+      }
+    }
+  },
+  "scene": {
+    "flare": {
+      "size": [16, 12],
+      "pixels": [
+        [7, 0, 2, 3, "#ffd166"], [7, 9, 2, 3, "#ffd166"], [1, 5, 3, 2, "#ffd166"], [12, 5, 3, 2, "#ffd166"], [3, 2, 2, 2, "#ff9f43"],
+        [11, 2, 2, 2, "#ff9f43"], [3, 8, 2, 2, "#ff9f43"], [11, 8, 2, 2, "#ff9f43"], [6, 4, 4, 4, "#ffffff"]
+      ]
+    },
+    "merged": {
+      "size": [16, 14],
+      "pixels": [
+        [2, 5, 10, 9, "#d9dfef"], [1, 4, 12, 1, "#ff9f43"], [3, 3, 8, 1, "#ff9f43"], [6, 1, 1, 2, "#d9dfef"], [4, 7, 2, 2, "#245f8f"],
+        [8, 7, 2, 2, "#245f8f"], [6, 11, 2, 3, "#5c4335"]
+      ]
+    },
+    "reverted": {
+      "size": [16, 14],
+      "pixels": [
+        [2, 9, 12, 1, "#8f7a5c"], [1, 10, 14, 3, "#5c4a35"], [3, 11, 10, 2, "#2e2419"], [3, 13, 10, 1, "#8f7a5c"], [5, 5, 1, 3, "#b9c2ea99"],
+        [9, 4, 1, 4, "#b9c2ea99"]
+      ]
+    },
+    "active": {"size": [16, 14], "pixels": [[6, 4, 2, 10, "#dfe6ff"], [8, 4, 5, 4, "#8cc8ff"], [4, 13, 6, 1, "#0a0e22"]]}
+  },
+  "css": "#planet { border-radius: 50% 50% 0 0 / 70px 70px 0 0; padding-top: 34px; }\n#planet > h2 { display: flex; justify-content: center; }\n.set-you .back { background: repeating-conic-gradient(from 0deg at 50% 100%, #14264f 0 9deg, #24407c 9deg 18deg); }\n.set-you .back::after { background: radial-gradient(circle at 80% 35%, #ffd16655, transparent 45%); }\n.set-control .back { background: linear-gradient(#0a0e18, #232a3d); }\n.set-control .back::before { background: conic-gradient(from 168deg at 50% -8%, transparent 0 2deg, #dfe8ff55 6deg 18deg, transparent 24deg); }\n.set-control .back::after { background: repeating-linear-gradient(90deg, #ffffff0a 0 2px, transparent 2px 46px), repeating-linear-gradient(0deg, #ffffff0a 0 2px, transparent 2px 46px); }\n.set-module-context .back { background: linear-gradient(#16304f, #1e4a34 70%, #14301f 71%); }\n.set-module-context .back::before { background: repeating-radial-gradient(ellipse at 20% 105%, transparent 0 26px, #ffffff24 26px 28px); }\n.set-spec-writer .back { background: radial-gradient(circle at 50% 60%, #5a4a2a, #1c1524 78%); }\n.set-spec-writer .back::before { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c) 28%, transparent) 0 1px, transparent 1px 34px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 28%, transparent) 0 1px, transparent 1px 34px); }\n.set-spec-writer .back::after { background: radial-gradient(circle at 72% 24%, transparent 0 20px, #f3e3b855 20px 22px, transparent 22px); }\n.set-builder .back { background: radial-gradient(circle at 50% 95%, #c4581c, #3a1408 55%, #140808); }\n.set-builder .back::before { background: radial-gradient(circle 2px, #ffd166 95%, transparent) 10px 0 / 70px 90px, radial-gradient(circle 1.5px, #ff9f43 95%, transparent) 40px 50px / 90px 70px; }\n.set-security-reviewer .back { background: linear-gradient(#08131c, #16364a); }\n.set-security-reviewer .back::before { background: conic-gradient(from 150deg at 22% 62%, transparent 0 4deg, #ffd16644 10deg 44deg, transparent 50deg); }\n.set-code-reviewer .back { background: linear-gradient(#0c2b2c, #123f40); }\n.set-code-reviewer .back::before { background: repeating-linear-gradient(0deg, #66ddd01f 0 2px, transparent 2px 16px); }\n.set-code-reviewer .back::after { background: radial-gradient(circle at 68% 40%, #bdeaf533 0 70px, transparent 72px); }\n.set-approver .back { background: radial-gradient(circle at 50% 30%, #a83a52, #3a1424 70%); }\n.set-approver .back::before { background: repeating-linear-gradient(90deg, #ffffff14 0 18px, transparent 18px 44px); }\n.set-architect .back { background: linear-gradient(#12305c, #0c1c3c); }\n.set-architect .back::before { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c) 22%, transparent) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, transparent) 0 1px, transparent 1px 22px); }\n.set-architect .back::after { background: linear-gradient(135deg, transparent 49.6%, #a9b8ff66 50%, transparent 50.4%); }\n.set-backlog-writer .back { background: linear-gradient(#3a2a14, #1c140a); }\n.set-backlog-writer .back::before { background: repeating-linear-gradient(0deg, transparent 0 56px, #a9774a66 56px 62px), repeating-linear-gradient(90deg, transparent 0 70px, #a9774a44 70px 76px); }\n.set-note-writer .back { background: linear-gradient(#1a2a1c, #101a16); }\n.set-note-writer .back::before { background: repeating-linear-gradient(0deg, transparent 0 26px, #a8e07a2e 26px 28px); }\n.set-note-writer .back::after { background: linear-gradient(90deg, transparent 17%, #ff8b6b55 17% 17.8%, transparent 17.8%); }\n.set-gardener .back { background: linear-gradient(#0d2a1c, #3a5a1e 75%, #2e1c10 76%); }\n.set-gardener .back::before { inset: -60px 0 0; background: radial-gradient(ellipse 7px 4px, #a7e05f 95%, transparent) 10px 0 / 90px 70px, radial-gradient(ellipse 5px 3px, #ffcf6b 95%, transparent) 50px 30px / 120px 95px; }\n.set-gate .back { background: linear-gradient(#0a1430, #14305c); }\n.set-gate .back::before { background: repeating-radial-gradient(circle at 50% 45%, transparent 0 30px, #8cc8ff3d 30px 33px); }\n.set-evidence .back { background: radial-gradient(circle at 50% 42%, #0d4a72, #04101c 75%); }\n.set-evidence .back::before { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--c) 15%, transparent) 0 1px, transparent 1px 20px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 15%, transparent) 0 1px, transparent 1px 20px); }\n",
+  "motion": ".set-you { --enter: stride; } .set-control { --enter: lights-on; } .set-module-context { --enter: hike; } .set-spec-writer { --enter: unroll; }\n.set-builder { --enter: strike; } .set-security-reviewer { --enter: slide; } .set-code-reviewer { --enter: focus-in; } .set-approver { --enter: descend; }\n.set-architect { --enter: draft; } .set-backlog-writer { --enter: drop-in; } .set-note-writer { --enter: descend; } .set-gardener { --enter: grow-up; }\n.set-gate { --enter: beam; } .set-evidence { --enter: fly-in; }\n.set-control .back::before, .set-security-reviewer .back::before { animation: search 5s ease-in-out infinite alternate; }\n.set-builder .back::before { animation: sparks 5s linear infinite; }\n.set-gardener .back::before { animation: leaves 7s linear infinite; }\n.set-gate .back::before { animation: ripple 2.4s ease-out infinite; }\n@keyframes stride { from { transform: translateX(-280px); } 70% { transform: translateX(14px); } }\n@keyframes lights-on { 0%, 30% { filter: brightness(0); } 40% { filter: brightness(2.4); } 50% { filter: brightness(0.2); } }\n@keyframes hike { from { transform: translate(-260px, 60px) rotate(-8deg); } 40% { transform: translate(-120px, 20px) rotate(6deg); } }\n@keyframes unroll { from { transform: scaleX(0.05); opacity: 0; } }\n@keyframes strike { from { transform: translateY(-460px); } 60% { transform: translateY(0) scale(1.15, 0.85); } }\n@keyframes slide { from { transform: translateX(300px) skewX(-24deg); filter: brightness(0); } }\n@keyframes focus-in { from { transform: scale(2.2); opacity: 0; filter: blur(8px); } }\n@keyframes descend { from { opacity: 0; transform: translateY(-46px); } }\n@keyframes draft { from { opacity: 0; filter: brightness(4) saturate(0); transform: scaleY(0.2); } }\n@keyframes drop-in { from { transform: translateY(-420px); } 60% { transform: translateY(0); } 80% { transform: translateY(-18px); } }\n@keyframes grow-up { from { transform: translateY(150px) scaleY(0.05); } }\n@keyframes beam { from { transform: scaleX(0.1); filter: brightness(5); } }\n@keyframes fly-in { from { transform: translate(200px, -300px) rotate(20deg); } }\n@keyframes search { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }\n@keyframes sparks { from { transform: translateY(90px); } to { transform: translateY(-90px); } }\n@keyframes leaves { to { transform: translateY(70px); } }\n@keyframes ripple { from { transform: scale(0.6); } to { transform: scale(1.6); opacity: 0; } }"
+}

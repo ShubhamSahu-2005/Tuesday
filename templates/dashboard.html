@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory</title>
+<!--
+Read-only. Serve this folder and open http://localhost:8765/dashboard.html
+  python -m http.server 8765 --bind 127.0.0.1
+This file is the engine: it reads board.json, readiness.md, project.md and jobs/, and decides what
+is shown. Commands act; this page only shows. themes/<id>.json holds names, words, drawings, colours,
+fonts and motion, and cannot change what is shown. themes/index.json lists the themes.
+Fonts: pixel headings are letters drawn for this file (GLYPHS below); other text uses the fonts of
+the operating system. No font file is included, so there is no font licence to follow.
+-->
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark; /* the theme sets this and every colour below */
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text); font: 15px/1.45 var(--body, system-ui, sans-serif);
+  background: var(--backdrop, none) var(--space);
+}
+main, header { max-width: 1500px; margin: 0 auto; padding: 12px 20px; }
+header { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+header p { margin: 0; color: var(--soft); }
+header .push { margin-left: auto; }
+h1, h2, h3 { margin: 0; font-size: 15px; line-height: 1.3; }
+.words { font: 700 20px/1.2 var(--heading, inherit); } h1.words { font-size: 28px; } .calling .words { font-size: 30px; }
+.pixel svg { display: block; fill: currentColor; shape-rendering: crispEdges; max-width: 100%; }
+button {
+  font: inherit; color: var(--text); background: var(--raised); border: 2px solid var(--line);
+  padding: 6px 12px; cursor: pointer; text-align: left;
+}
+button:hover { background: var(--hover); }
+select { font: inherit; color: var(--text); background: var(--space); border: 2px solid var(--line); padding: 5px 8px; max-width: 320px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+section { background: var(--panel); border: 3px solid var(--line); padding: 14px 16px; margin-bottom: 14px; }
+section > h2, #captain-title { margin-bottom: 12px; }
+.empty { color: var(--soft); margin: 0; }
+.sprite { display: block; shape-rendering: crispEdges; flex: none; }
+.tag { display: inline-flex; gap: 5px; align-items: center; font-weight: 600; white-space: nowrap; }
+.good { color: var(--good); } .bad { color: var(--bad); } .wait { color: var(--wait); } .info { color: var(--info); }
+
+#captain { display: flex; gap: 20px; align-items: flex-start; }
+#captain > div:last-child { flex: 1; min-width: 0; }
+#captain.calling { border: 5px solid var(--wait); background: var(--calling); }
+#captain .flare { display: none; }
+#captain.calling .flare { display: block; }
+.figure { text-align: center; position: relative; }
+.calls { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.call { border: 3px solid var(--line); width: 100%; display: flex; gap: 12px; }
+.call.needs-human { border-color: var(--wait); background: var(--call); }
+.call b, .chip b { overflow-wrap: anywhere; }
+.call small, .chip small { display: block; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
+
+#deck { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); }
+.station { background: var(--space); border: 2px solid var(--line); border-top: 6px solid var(--trim, var(--none)); padding: 10px; min-width: 0; }
+.station .hero { margin: 0 auto 8px; }
+.station p { margin: 2px 0; color: var(--soft); font-size: 13px; }
+.station.active { background: var(--active); }
+.station.alarm { border-color: var(--bad); background: var(--alarm); }
+.chip { display: block; width: 100%; margin-top: 8px; padding: 6px 8px; font-size: 13px; }
+.bubble {
+  background: var(--note); color: var(--notetext); padding: 6px 8px; margin-top: 8px; font-size: 13px;
+  overflow-wrap: anywhere; border-left: 6px solid #1c7a44;
+}
+.bubble.changes { border-left-color: #b3261e; }
+
+#planet { overflow: hidden; background: var(--ground); border-color: var(--groundline); }
+#regions { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+.region { background: var(--region); border: 2px solid var(--groundline); padding: 8px 10px; min-height: 118px; }
+.region.target { border: 3px solid var(--info); }
+.region p { margin: 0; font-size: 13px; color: var(--regiontext); }
+.land { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-end; min-height: 48px; margin: 4px 0; }
+.land button { padding: 0; background: none; border: 0; }
+.crew { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 12px; }
+.crew div { display: flex; gap: 10px; align-items: center; }
+.crew p { margin: 0; font-size: 13px; color: var(--regiontext); }
+
+#health dl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; }
+#health dl > div { background: var(--space); border: 2px solid var(--line); padding: 10px 12px; }
+dt { color: var(--soft); font-size: 13px; }
+dd { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; }
+dd + dd { font-size: 13px; font-weight: 400; color: var(--soft); }
+#readiness ul { margin: 0; padding: 0; list-style: none; columns: 2 420px; }
+#readiness li { break-inside: avoid; padding: 3px 0; }
+
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--soft); }
+caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+
+dialog { color: var(--text); background: var(--panel); border: 3px solid var(--line); width: min(1000px, 94vw); max-height: 90vh; padding: 18px; }
+dialog::backdrop { background: #000a; }
+dialog .top { display: flex; gap: 12px; justify-content: space-between; }
+.files { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.files button { padding: 4px 8px; font-size: 13px; }
+.files button[aria-pressed="true"] { background: var(--note); color: var(--notetext); }
+pre { background: var(--space); padding: 12px; overflow: auto; max-height: 55vh; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, Consolas, monospace; margin: 0; }
+#view img { max-width: 100%; background: #fff; display: block; }
+[hidden] { display: none !important; }
+
+@media (max-width: 620px) { #captain { flex-direction: column; } }
+@media (prefers-reduced-motion: no-preference) {
+  .calling .flare { animation: pulse 1.1s steps(4) infinite alternate; }
+  #captain.calling { animation: glow 1.1s steps(6) infinite alternate; }
+  .station.alarm { animation: alarm 0.9s steps(2, jump-none) infinite; }
+  .station.active .hero { animation: hop 0.8s steps(2, jump-none) infinite; }
+}
+@keyframes pulse { from { transform: scale(0.8); opacity: 0.55; } to { transform: scale(1.15); opacity: 1; } }
+@keyframes glow { from { box-shadow: 0 0 0 0 transparent; } to { box-shadow: 0 0 34px 8px color-mix(in srgb, var(--wait) 67%, transparent); } }
+@keyframes alarm { from { background: var(--alarm); } to { background: var(--alarm2); } }
+@keyframes hop { from { transform: none; } to { transform: translateY(-3px); } }
+
+/* Team chat. --c is the colour of the role. */
+.hero { display: block; shape-rendering: crispEdges; flex: none; filter: drop-shadow(0 0 1px var(--c)) drop-shadow(0 0 5px color-mix(in srgb, var(--c) 55%, transparent)); }
+#comms { position: relative; padding: 0; overflow: hidden; border-color: var(--commsline); }
+#comms .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 12px 16px; background: linear-gradient(100deg, var(--bar1), var(--bar2) 45%, var(--bar3)); border-bottom: 4px solid var(--ink); color: var(--bartext); }
+#comms .bar label { margin-left: auto; font-size: 13px; }
+#comms select { border-color: var(--ink); }
+#comms .bar button { background: var(--accent); color: var(--print); border-color: var(--ink); font-weight: 700; }
+#sample-note { margin: 0; padding: 6px 16px; color: var(--print); font-weight: 700; background: repeating-linear-gradient(-45deg, var(--accent) 0 18px, var(--accent2) 18px 36px); }
+.studio.bare { grid-template-columns: 1fr; } .studio.bare .stage { display: none; }
+.studio { display: grid; grid-template-columns: 330px minmax(0, 1fr); }
+.stage { position: relative; min-height: 500px; overflow: hidden; border-right: 4px solid var(--ink); background: var(--deep); isolation: isolate; }
+.stage .back { position: absolute; inset: 0; z-index: -1; }
+.stage .back::before, .stage .back::after { content: ""; position: absolute; inset: 0; }
+.stage .floor { position: absolute; left: 12%; right: 12%; bottom: 96px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 70%, #000), transparent); }
+.stage .who { position: absolute; left: 0; right: 0; top: 44px; display: grid; place-items: center; }
+.stage .who .hero { grid-area: 1 / 1; filter: drop-shadow(0 0 2px var(--ink)) drop-shadow(0 0 14px var(--c)); }
+.stage .plate { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 10px 14px; background: var(--deep); border: 3px solid var(--c); transform: skewX(-6deg); }
+.stage .plate > * { transform: skewX(6deg); }
+.stage .plate b { display: block; font: italic 400 32px/1.05 var(--display); letter-spacing: 0.03em; text-transform: uppercase; color: var(--c); }
+.stage .plate span { color: var(--soft); font-size: 13px; }
+
+.feed { display: flex; flex-direction: column; min-width: 0; height: 500px; background: var(--feed) radial-gradient(circle, var(--feeddot) 1.4px, transparent 1.8px) 0 0 / 12px 12px; }
+#log { flex: 1; overflow-y: auto; padding: 18px 18px 6px; display: flex; flex-direction: column; gap: 14px; scrollbar-color: var(--commsline) transparent; }
+.msg { display: flex; gap: 10px; align-items: flex-end; max-width: 88%; }
+.msg.mine { align-self: flex-end; flex-direction: row-reverse; }
+.face { width: 58px; height: 58px; flex: none; display: grid; place-items: end center; overflow: hidden; border: 3px solid var(--c); background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 55%, var(--deep)), var(--deep)); border-radius: 50%; }
+.say { position: relative; min-width: 0; }
+.say > button { display: block; width: 100%; padding: 9px 14px 10px; color: var(--print); background: color-mix(in srgb, var(--c) 16%, var(--paper)); border: 3px solid var(--ink); border-radius: 16px 16px 16px 3px; box-shadow: 4px 4px 0 var(--c); }
+.mine .say > button { border-radius: 16px 16px 3px 16px; box-shadow: -4px 4px 0 var(--c); }
+.say > button:hover { background: var(--paper); transform: translate(-1px, -1px); }
+.say .name { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: 12px; color: var(--printsoft); }
+.say .name b { font: italic 400 16px/1.2 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--print); }
+.say .line { display: block; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.say .more { display: block; margin-top: 2px; font-size: 12px; color: var(--printsoft); }
+.stamp { display: inline-block; padding: 0 8px; font: italic 900 13px/1.5 var(--display); letter-spacing: 0.06em; border: 2px solid currentColor; transform: rotate(-3deg); }
+.stamp.good { color: #11663a; background: #d8f8e4; } .stamp.bad { color: #a31621; background: #ffe1e1; }
+.detail { margin: 8px 0 2px; padding: 10px 12px; background: var(--deep); border: 2px dashed var(--c); }
+.detail p { margin: 0 0 6px; font-size: 12px; color: var(--soft); }
+.detail pre { max-height: 260px; padding: 8px; background: var(--panel); }
+.detail .files { margin: 8px 0 0; }
+#busy { min-height: 34px; margin: 0; padding: 4px 18px 10px; color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+#busy span { color: var(--c); font-weight: 600; }
+#busy i { display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--c); }
+.team { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: var(--deep); border-top: 4px solid var(--ink); scrollbar-width: thin; }
+.team div { flex: 1 0 74px; padding: 4px 2px; text-align: center; font-size: 11px; line-height: 1.2; color: var(--soft); border-bottom: 3px solid transparent; }
+.team div:not(.in) .hero { opacity: 0.4; }
+.team div.in { border-color: var(--c); color: var(--text); }
+.team .hero { margin: 0 auto 2px; }
+
+@media (max-width: 860px) { .studio { grid-template-columns: 1fr; } .stage { min-height: 400px; border-right: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .stage .who > .hero:last-child { animation: var(--enter, pop) 0.75s cubic-bezier(0.2, 1.3, 0.4, 1) both, breathe 2.4s 0.8s ease-in-out infinite; }
+  .msg.new { animation: arrive 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+  .msg.new .stamp { animation: stamp 0.35s 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+  #busy i { animation: dots 1s steps(2, jump-none) infinite alternate; } #busy i:nth-of-type(2) { animation-delay: 0.2s; } #busy i:nth-of-type(3) { animation-delay: 0.4s; }
+}
+@keyframes breathe { 50% { transform: translateY(-6px); } }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } }
+@keyframes arrive { from { transform: translateY(26px) scale(0.8); opacity: 0; } }
+@keyframes stamp { from { transform: rotate(14deg) scale(3); opacity: 0; } }
+@keyframes dots { to { opacity: 0.2; transform: translateY(-3px); } }
+</style>
+<style id="theme-css"></style>
+</head>
+<body>
+<header>
+  <h1 data-word="title" data-size="4"></h1>
+  <p id="project"></p>
+  <p id="live" role="status" class="push"></p>
+  <label>Theme <select id="theme"></select></label>
+  <button id="plain" type="button" aria-pressed="false">Plain view</button>
+</header>
+<main>
+  <div id="scene">
+    <section id="captain" aria-labelledby="captain-title">
+      <div class="figure"><div class="flare"></div><div id="captain-sprite"></div><b id="captain-name"></b><br><small>You</small></div>
+      <div><h2 id="captain-title"></h2><div class="calls" id="calls"></div></div>
+    </section>
+    <section id="comms" aria-labelledby="comms-title">
+      <div class="bar"><h2 id="comms-title" data-word="chat"></h2><label><span id="chat-label"></span> <select id="chat-job"></select></label><button type="button" id="sample">▶ Play sample</button></div>
+      <p id="sample-note" hidden>Sample only: made up, not a real job.</p>
+      <div class="studio">
+        <div class="stage" id="stage" aria-hidden="true"></div>
+        <div class="feed"><div id="log" role="log" aria-label="Messages" tabindex="0"></div><p id="busy"></p></div>
+      </div>
+      <div class="team" id="team" aria-label="Who has spoken"></div>
+    </section>
+    <section id="readiness"><h2 data-word="notReady"></h2><ul></ul></section>
+    <section><h2 data-word="stations"></h2><div id="deck"></div></section>
+    <section id="health"><h2 data-word="health"></h2><dl></dl></section>
+    <section id="planet"><h2 data-word="project"></h2><div id="regions"></div><div class="crew" id="crew"></div></section>
+  </div>
+  <div id="tables" hidden></div>
+</main>
+<dialog id="mission" aria-labelledby="mission-title">
+  <div class="top"><h2 id="mission-title"></h2><button type="button" id="close">Close</button></div>
+  <div id="facts"></div><div class="files" id="files"></div><div id="view"></div>
+</dialog>
+<script>
+"use strict";
+// 5x7 letters, one string per row.
+const GLYPHS = {
+  A: "01110 10001 10001 11111 10001 10001 10001", B: "11110 10001 10001 11110 10001 10001 11110",
+  C: "01111 10000 10000 10000 10000 10000 01111", D: "11110 10001 10001 10001 10001 10001 11110",
+  E: "11111 10000 10000 11110 10000 10000 11111", F: "11111 10000 10000 11110 10000 10000 10000",
+  G: "01111 10000 10000 10011 10001 10001 01111", H: "10001 10001 10001 11111 10001 10001 10001",
+  I: "11111 00100 00100 00100 00100 00100 11111", J: "00111 00010 00010 00010 10010 10010 01100",
+  K: "10001 10010 10100 11000 10100 10010 10001", L: "10000 10000 10000 10000 10000 10000 11111",
+  M: "10001 11011 10101 10101 10001 10001 10001", N: "10001 11001 10101 10101 10011 10001 10001",
+  O: "01110 10001 10001 10001 10001 10001 01110", P: "11110 10001 10001 11110 10000 10000 10000",
+  Q: "01110 10001 10001 10001 10101 10010 01101", R: "11110 10001 10001 11110 10100 10010 10001",
+  S: "01111 10000 10000 01110 00001 00001 11110", T: "11111 00100 00100 00100 00100 00100 00100",
+  U: "10001 10001 10001 10001 10001 10001 01110", V: "10001 10001 10001 10001 10001 01010 00100",
+  W: "10001 10001 10001 10101 10101 11011 10001", X: "10001 10001 01010 00100 01010 10001 10001",
+  Y: "10001 10001 01010 00100 00100 00100 00100", Z: "11111 00001 00010 00100 01000 10000 11111",
+  0: "01110 10001 10011 10101 11001 10001 01110", 1: "00100 01100 00100 00100 00100 00100 01110",
+  2: "01110 10001 00001 00110 01000 10000 11111", 3: "11110 00001 00001 01110 00001 00001 11110",
+  4: "10010 10010 10010 11111 00010 00010 00010", 5: "11111 10000 11110 00001 00001 10001 01110",
+  6: "01110 10000 10000 11110 10001 10001 01110", 7: "11111 00001 00010 00100 01000 01000 01000",
+  8: "01110 10001 10001 01110 10001 10001 01110", 9: "01110 10001 10001 01111 00001 00001 01110",
+};
+const SVG = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter((c) => c !== null && c !== undefined && c !== ""));
+  return node;
+};
+const svg = (width, height, scale, rects, label) => {
+  const node = document.createElementNS(SVG, "svg");
+  node.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  node.setAttribute("width", width * scale);
+  node.setAttribute("height", height * scale);
+  if (label) { node.setAttribute("role", "img"); node.setAttribute("aria-label", label); }
+  else node.setAttribute("aria-hidden", "true");
+  for (const [x, y, w, h, fill] of rects) {
+    const r = document.createElementNS(SVG, "rect");
+    for (const [k, v] of Object.entries({ x, y, width: w, height: h })) r.setAttribute(k, v);
+    if (fill) r.setAttribute("fill", fill);
+    node.append(r);
+  }
+  return node;
+};
+const pixel = (node, text, size = 3) => {
+  const rects = [];
+  [...text.toUpperCase()].forEach((letter, i) =>
+    (GLYPHS[letter] || "").split(" ").forEach((row, y) =>
+      [...row].forEach((bit, x) => bit === "1" && rects.push([i * 6 + x, y, 1, 1]))));
+  node.replaceChildren(svg(text.length * 6 - 1, 7, size, rects, text));
+};
+const heading = (node, text, size) => {
+  const drawn = theme.fonts.heading === "pixel";
+  node.className = drawn ? "pixel" : "words";
+  if (drawn) pixel(node, text, size); else node.textContent = text;
+};
+
+// The theme in use. It names and draws; everything below decides what is shown.
+let theme = null;
+const word = (key) => theme.words[key];
+const cap = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+const sprite = (name, scale) => {
+  const { size: [w, h], pixels } = theme.scene[name];
+  const node = svg(w, h, scale, pixels);
+  node.classList.add("sprite");
+  return node;
+};
+
+const STATIONS = [
+  { stages: ["intake"], who: "control" },
+  { stages: ["module-context"], who: "module-context" },
+  { stages: ["spec-writer"], who: "spec-writer" },
+  { stages: ["builder"], who: "builder" },
+  { stages: ["gate"], who: "gate" },
+  { stages: ["evidence"], who: "evidence" },
+  { stages: ["review"], who: "security-reviewer", verdict: "security" },
+  { stages: ["review"], who: "code-reviewer", verdict: "code" },
+  { stages: ["approver"], who: "approver" },
+];
+// What each state means. A theme sets its icon and label, never its meaning.
+const KINDS = {
+  intake: "info", "module-context": "info", "spec-writer": "info", "spec-review": "wait", builder: "info", gate: "info", evidence: "info",
+  review: "info", approver: "info", "needs-human": "wait", ready: "good", merged: "good", rejected: "bad", reverted: "bad", reworked: "good",
+};
+const look = (name) => theme.states[name] ? [theme.states[name].icon, theme.states[name].label, KINDS[name]] : ["?", name, "info"];
+const TIERS = [["opus", "Opus", "var(--gold)"], ["sonnet", "Sonnet", "var(--silver)"], ["haiku", "Haiku", "var(--bronze)"]];
+const tier = (agent) => {
+  const model = board.agents?.[agent]?.model || "";
+  const found = TIERS.find(([key]) => model.includes(key));
+  return found ? { name: `${found[1]}, ${board.agents[agent].effort} effort`, colour: found[2] } : { name: "model unknown", colour: "var(--none)" };
+};
+const tag = ([icon, label, kind]) => {
+  const mark = el("span", { textContent: icon });
+  mark.setAttribute("aria-hidden", "true");
+  return el("span", { className: `tag ${kind}` }, mark, label);
+};
+const state = (job) => look(["reverted", "reworked"].includes(job.outcome) ? job.outcome : job.stage);
+const closed = (job) => ["merged", "rejected"].includes(job.stage);
+const cost = (value) => typeof value === "number" ? `$${value.toFixed(2)}` : "unknown";
+const percent = (part, all) => all ? `${Math.round((100 * part) / all)}%` : "no data yet";
+const command = (job) => {
+  if (job.stage === "ready" || (job.stage === "needs-human" && job.gate === "pass")) return `/factory approve ${job.id}`;
+  if (job.stage === "spec-review") return `/factory go ${job.id}`;
+  if (job.stage !== "needs-human") return "";
+  if (job.frozen) return `/factory rework ${job.id} <note>`;
+  return job.reason.startsWith("Always done by a human") ? `/factory reject ${job.id}` : `/factory go ${job.id} or /factory reject ${job.id}`;
+};
+
+let board = { jobs: [] }, settings = { regions: [] }, todo = [];
+const regionName = (id) => settings.regions.find((r) => r.id === id)?.name || id;
+
+const chip = (job) => {
+  const node = el("button", { type: "button", className: "chip" }, el("b", { textContent: job.id }), el("small", { textContent: `${job.title}. To: ${regionName(job.region)}. Round ${job.round}` }));
+  node.onclick = () => openMission(job.id);
+  return node;
+};
+
+function health() {
+  const merged = board.jobs.filter((j) => j.stage === "merged" || j.merge_sha);
+  const known = merged.filter((j) => typeof j.cost_usd === "number");
+  const done = board.jobs.filter((j) => j.counted);
+  const asked = done.filter((j) => j.history.some((h) => h.stage === "needs-human"));
+  const again = merged.filter((j) => j.reworked || j.outcome === "reverted");
+  return [
+    ["Cost per merged job", known.length ? cost(known.reduce((sum, j) => sum + j.cost_usd, 0) / known.length) : "unknown", `${known.length} of ${merged.length} merged jobs have a known cost`],
+    ["Rework rate", percent(again.length, merged.length), `${again.length} of ${merged.length} merged jobs reworked or reverted`],
+    ["Needs-human rate", percent(asked.length, done.length), `${asked.length} of ${done.length} decided jobs; the first ${board.human_first?.limit ?? 5} always do`],
+    [word("strength"), String(board.enforced_checks ?? 0), "steps switched on in the check command"],
+  ];
+}
+
+function drawScene() {
+  const jobs = board.jobs;
+  const waiting = jobs.filter((j) => ["needs-human", "ready", "spec-review"].includes(j.stage))
+    .sort((a, b) => (a.stage !== "needs-human") - (b.stage !== "needs-human") || a.number - b.number);
+  const flare = waiting.some((j) => j.stage === "needs-human");
+  $("captain").classList.toggle("calling", flare);
+  heading($("captain-title"), word(flare ? "called" : waiting.length ? "waiting" : "clear"), flare ? 4 : 3);
+  $("calls").replaceChildren(...waiting.map((job) => {
+    const node = el("button", { type: "button", className: `call ${job.stage}` },
+      job.stage === "spec-review" ? figure("spec-writer", 1.8) : null,
+      el("span", {}, el("b", { textContent: `${job.id} ` }), tag(state(job)), el("br"), job.title,
+        el("small", { textContent: job.stage === "spec-review" ? word("specReady") : job.reason }),
+        el("small", { textContent: `Then type: ${command(job)}` })));
+    node.onclick = () => openMission(job.id);
+    return node;
+  }));
+  if (!waiting.length) $("calls").append(el("p", { className: "empty", textContent: "No job waits for you." }));
+
+  const broken = jobs.filter((j) => !closed(j) && j.gate === "fail");
+  $("deck").replaceChildren(...STATIONS.map((s) => {
+    const here = jobs.filter((j) => s.stages.includes(j.stage));
+    const alarm = s.who === "gate" && broken.length > 0;
+    const t = board.agents?.[s.who] ? tier(s.who) : null;
+    const node = el("div", { className: `station${here.length ? " active" : ""}${alarm ? " alarm" : ""}` },
+      figure(s.who, 2.6), el("h3", { textContent: hero(s.who).name }), el("p", { textContent: hero(s.who).role }),
+      el("p", { textContent: t ? t.name : s.who === "control" ? "your session's model" : "no model" }),
+      alarm ? tag(["✖", "Gate failed", "bad"]) : null, ...(alarm ? broken : []).map((j) => el("p", { textContent: `${j.id}: ${j.gate_failures} in a row` })));
+    if (t) node.style.setProperty("--trim", t.colour);
+    if (s.verdict) for (const job of jobs.filter((j) => !closed(j) && j.verdicts?.[s.verdict])) {
+      const v = job.verdicts[s.verdict];
+      node.append(el("div", { className: `bubble ${v.verdict === "PASS" ? "" : "changes"}` },
+        el("b", { textContent: `${{ PASS: "✔ PASS", QUESTION: "? QUESTION" }[v.verdict] ?? "✎ CHANGES"} ` }), `${job.id.split("-")[0]}, round ${v.round}: ${v.citation}`));
+    }
+    node.append(...here.map(chip));
+    return node;
+  }));
+
+  $("health").querySelector("dl").replaceChildren(...health().map(([name, value, note]) =>
+    el("div", {}, el("dt", { textContent: name }), el("dd", { textContent: value }), el("dd", { textContent: note }))));
+
+  $("regions").replaceChildren(...settings.regions.map((region) => {
+    const mine = jobs.filter((j) => j.region === region.id);
+    const built = mine.filter((j) => j.stage === "merged" && j.outcome !== "reverted");
+    const craters = mine.filter((j) => j.outcome === "reverted");
+    const active = mine.filter((j) => !closed(j));
+    const place = (name, list, what) => list.map((job) => {
+      const node = el("button", { type: "button", title: `${what}: ${job.id}` }, sprite(name, 3));
+      node.setAttribute("aria-label", `${what}: ${job.title}`);
+      node.onclick = () => openMission(job.id);
+      return node;
+    });
+    const count = [[built.length, word("merged")], [craters.length, word(craters.length === 1 ? "revertedOne" : "revertedMany")], [active.length, word("active")]].filter(([n]) => n).map(([n, what]) => `${n} ${what}`);
+    return el("div", { className: `region${active.length ? " target" : ""}` }, el("h3", { textContent: region.name }),
+      el("div", { className: "land" }, ...place("merged", built, "Merged"), ...place("reverted", craters, "Reverted"), ...place("active", active, "Under way")),
+      el("p", { textContent: count.join(", ") || "Nothing here yet" }));
+  }));
+  const extra = { architect: `Every 10 merged jobs; ${board.merged_since_architect ?? 0} since the last time`, gardener: `Every 5 merged jobs; ${board.merged_since_gardener ?? 0} since the last time`, "backlog-writer": "When you type /factory backlog", "note-writer": "After a revert or rework" };
+  $("crew").replaceChildren(...Object.entries(extra).map(([id, when]) => el("div", {}, figure(id, 1.7),
+    el("p", {}, el("b", { textContent: hero(id).name }), el("br"), hero(id).role, el("br"), when, el("br"), tier(id).name))));
+}
+
+function table(caption, head, rows) {
+  const cells = (tagName, values) => el("tr", {}, ...values.map((v) => {
+    const cell = el(tagName, {}, v instanceof Node ? v : String(v ?? ""));
+    if (tagName === "th") cell.scope = "col";
+    return cell;
+  }));
+  const body = rows.length ? rows.map((r) => cells("td", r)) : [cells("td", ["Nothing yet"])];
+  return el("section", { className: "table" }, el("table", {}, el("caption", { textContent: caption }), el("thead", {}, cells("th", head)), el("tbody", {}, ...body)));
+}
+
+const tokens = (job) => (job.usage ? job.tokens.toLocaleString("en") : "not counted");
+
+// What each agent used. Most of it is the same context, read again from the cache for each request.
+function usage(job) {
+  const rows = {};
+  for (const u of Object.values(job.usage || {})) {
+    const sum = (rows[u.agent] ??= [0, 0, 0]);
+    [u.input + u.cache_write, u.cache_read, u.output].forEach((n, i) => { sum[i] += n; });
+  }
+  if (!job.usage) return "";
+  return table("Tokens", ["Agent", "New", "Read again", "Written"], Object.entries(rows).map(([id, sums]) => [hero(id).name, ...sums.map((n) => n.toLocaleString("en"))]));
+}
+
+function drawTables() {
+  const verdict = (v) => v ? `${v.verdict} (${v.citation})` : "";
+  $("tables").replaceChildren(
+    table(cap(word("jobs")), ["Job", "Title", cap(word("module")), "State", "Reason", "Round", "Gate", "Security review", "Code review", "Tokens", "Cost", "Next command"], board.jobs.map((j) => {
+      const open = el("button", { type: "button", textContent: j.id });
+      open.onclick = () => openMission(j.id);
+      return [open, j.title, regionName(j.region), tag(state(j)), j.reason, j.round, j.gate ? tag(j.gate === "pass" ? ["✔", "Pass", "good"] : ["✖", "Fail", "bad"]) : "", verdict(j.verdicts?.security), verdict(j.verdicts?.code), tokens(j), cost(j.cost_usd), command(j)];
+    })),
+    table("Team chat", ["Time", "From", "To", "Message", "Verdict"], messages.map((m) => [clock(m.at), hero(m.from).name, hero(m.to).name, m.say || firstSentence(m.text), m.verdict || ""])),
+    table(cap(word("health").toLowerCase()), ["Measure", "Value", "Meaning"], health()),
+    table("Readiness: not done yet", ["Item"], todo.map((item) => [item])),
+    table(cap(word("modules")), [cap(word("module")), "Merged", "Reverted", "Under way"], settings.regions.map((r) => {
+      const mine = board.jobs.filter((j) => j.region === r.id);
+      return [r.name, mine.filter((j) => j.stage === "merged" && j.outcome !== "reverted").length, mine.filter((j) => j.outcome === "reverted").length, mine.filter((j) => !closed(j)).length];
+    })),
+    table("Agents", ["Agent", "Model", "Effort"], Object.entries(board.agents || {}).map(([name, a]) => [`${name} (${hero(name).name})`, a.model, a.effort])));
+}
+
+function draw() {
+  $("project").textContent = settings.name || "";
+  $("readiness").hidden = !todo.length;
+  $("readiness").querySelector("ul").replaceChildren(...todo.map((item) => el("li", {}, tag(["☐", "Not done:", "wait"]), ` ${item}`)));
+  drawScene();
+  drawTables();
+}
+
+// Team chat: chat.jsonl of one job, written by chat.py. A message shows its friendly line; a click shows the exact text.
+const roles = () => Object.keys(theme.roles);
+const hero = (id) => {
+  const known = theme.roles[id];
+  return known ? { ...known, role: known.description } : { ...theme.roles.control, name: id, short: id, role: "" };
+};
+const figure = (id, scale, part = "body") => {
+  const { size: [width, height], pixels, face } = hero(id).sprite;
+  const [x, y, w, h] = (part === "face" && face) || [0, 0, width, height];
+  const by = part === "face" ? 50 / w : (scale * 46) / height; // every theme's figures stand equally tall
+  const node = svg(width, height, 1, pixels);
+  node.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+  node.setAttribute("width", w * by);
+  node.setAttribute("height", h * by);
+  node.setAttribute("class", "hero");
+  node.style.setProperty("--c", hero(id).colour);
+  return node;
+};
+const DRAFTS = "_drafts";
+const GOOD = ["PASS", "READY", "APPROVE"];
+let place = "", picked = false, messages = [], shown = 0, chatRaw = null, sample = 0;
+const expanded = new Set();
+
+const firstSentence = (text) => {
+  const plain = text.replace(/[#*`]/g, "").trim();
+  const end = plain.search(/[.!?](\s|$)/);
+  return (end > 0 && end < 180 ? plain.slice(0, end + 1) : plain.slice(0, 180)) || "(no words)";
+};
+const clock = (at) => new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+function setStage(id) {
+  const who = hero(id);
+  const box = $("stage");
+  box.className = `stage set-${id}`;
+  box.style.setProperty("--c", who.colour);
+  const cast = el("div", { className: "who" });
+  cast.append(figure(id, 7.2));
+  // A fresh node restarts the entrance.
+  box.replaceChildren(el("div", { className: "back" }), el("div", { className: "floor" }), cast,
+    el("div", { className: "plate" }, el("b", { textContent: who.name }), el("span", { textContent: who.role })));
+}
+
+function detail(message) {
+  const label = message.from === "control" && message.to !== "you" ? "Exact instruction" : ["gate", "evidence"].includes(message.from) ? "Machine result"
+    : message.from === "you" ? "What you typed" : message.from === "control" ? "Details" : "Exact report";
+  const box = el("div", { className: "detail" }, el("p", { textContent: `${label}. ${hero(message.from).role} to ${hero(message.to).role}, ${new Date(message.at).toLocaleString()}` }),
+    el("pre", { textContent: message.text || message.say, tabIndex: 0 }));
+  if (message.files?.length) box.append(el("div", { className: "files" }, ...message.files.map((file) => {
+    const node = el("button", { type: "button", textContent: file, disabled: sample > 0 || place === DRAFTS });
+    node.onclick = () => openMission(place, file);
+    return node;
+  })));
+  return box;
+}
+
+function bubble(message, index) {
+  const who = hero(message.from), open = expanded.has(index);
+  const button = el("button", { type: "button" },
+    el("span", { className: "name" }, el("b", { textContent: who.short }), `to ${hero(message.to).short}`, el("time", { textContent: clock(message.at) }),
+      message.verdict ? el("span", { className: `stamp ${GOOD.includes(message.verdict) ? "good" : "bad"}`, textContent: message.verdict }) : null),
+    el("span", { className: "line", textContent: message.say || firstSentence(message.text) }),
+    el("span", { className: "more", textContent: open ? "▾ Hide the details" : `▸ Details${message.files?.length ? ` and ${message.files.length} file${message.files.length > 1 ? "s" : ""}` : ""}` }));
+  button.setAttribute("aria-expanded", String(open));
+  const say = el("div", { className: "say" }, button, open ? detail(message) : null);
+  const node = el("div", { className: `msg${message.from === "you" ? " mine" : ""}` }, el("div", { className: "face" }, figure(message.from, 2.5, "face")), say);
+  node.style.setProperty("--c", who.colour);
+  button.onclick = () => {
+    expanded.has(index) ? expanded.delete(index) : expanded.add(index);
+    const fresh = bubble(message, index);
+    node.replaceWith(fresh);
+    fresh.querySelector("button").focus();
+    setStage(message.from);
+  };
+  return node;
+}
+
+function drawChat() {
+  const log = $("log"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 80, old = shown;
+  if (messages.length < shown || !shown) log.replaceChildren();
+  if (messages.length < shown) shown = 0;
+  messages.slice(shown).forEach((message, i) => {
+    const node = bubble(message, shown + i);
+    if (old) node.classList.add("new");
+    log.append(node);
+  });
+  if (messages.length > shown || !shown) setStage(messages.at(-1)?.from || "control");
+  shown = messages.length;
+  if (!messages.length) log.append(el("p", { className: "empty", textContent: "Nobody has said anything yet. The chat fills itself when a job runs. Press Play sample to see how it looks." }));
+  if (low || !old) log.scrollTop = log.scrollHeight;
+
+  const job = board.jobs.find((j) => j.id === place);
+  const live = sample > 0 || place === DRAFTS || (job && !closed(job) && !["spec-review", "needs-human", "ready"].includes(job.stage));
+  const waiting = !live ? [] : roles().filter((id) => !["you", "control"].includes(id)
+    && messages.findLastIndex((m) => m.to === id) > messages.findLastIndex((m) => m.from === id));
+  $("busy").replaceChildren(...waiting.map((id) => {
+    const node = el("span", { textContent: `${hero(id).short} is on it` }, ...[1, 2, 3].map(() => el("i")));
+    node.style.setProperty("--c", hero(id).colour);
+    return node;
+  }));
+  if (!$("tables").hidden) drawTables();
+  const spoke = new Set(messages.flatMap((m) => [m.from, m.to]));
+  $("team").replaceChildren(...roles().map((id) => {
+    const node = el("div", { className: spoke.has(id) ? "in" : "" }, figure(id, 1), hero(id).short);
+    node.style.setProperty("--c", hero(id).colour);
+    return node;
+  }));
+}
+
+function choosePlaces() {
+  const jobs = [...board.jobs].sort((a, b) => b.updated.localeCompare(a.updated));
+  const live = jobs.find((j) => !closed(j)) || jobs[0];
+  if (!picked || (place !== DRAFTS && !jobs.some((j) => j.id === place))) place = live?.id || DRAFTS;
+  $("chat-job").replaceChildren(...jobs.map((j) => el("option", { value: j.id, textContent: `${j.id}: ${j.title}` })), el("option", { value: DRAFTS, textContent: word("between") }));
+  $("chat-job").value = place;
+}
+function showChat(id) {
+  stopSample();
+  [place, picked, chatRaw, messages, shown] = [id, true, null, [], 0];
+  expanded.clear();
+  $("chat-job").value = id;
+  return pollChat();
+}
+async function pollChat() {
+  if (sample) return;
+  const from = place;
+  const reply = await fetch(`jobs/${encodeURIComponent(from)}/chat.jsonl`, { cache: "no-store" });
+  const raw = reply.ok ? await reply.text() : "";
+  if (sample || from !== place || raw === chatRaw) return;
+  chatRaw = raw;
+  messages = raw.split("\n").flatMap((line) => { try { return line ? [JSON.parse(line)] : []; } catch { return []; } });
+  drawChat();
+}
+$("chat-job").onchange = (event) => showChat(event.target.value).catch(() => {});
+
+// {builder} and the like become the theme's names.
+const SAMPLE = [
+  ["you", "control", "the big room always goes to the same team, make it fair pls", ""],
+  ["control", "you", "Here's what I heard: a team that had the big room last week waits until the others had a turn.", "# Share the big room between teams\n\n## Terms\n- \"big room\" = Room of size LARGE\n\n## Not clear\n- Does this change bookings that are already made, or only new ones?", ["brief.md"]],
+  ["control", "module-context", "{module-context}. Find out how we book rooms today. Quietly.", "Job 004-fair-rooms. Read request.md and brief.md, then write context.md."],
+  ["module-context", "control", "Okay so I walked the whole bookings module and, uh, somebody already built half of this. You're welcome!", "Wrote context.md: 2 modules, 5 FOLLOW lines, 1 AVOID line, 3 functions to reuse.", ["context.md"]],
+  ["control", "spec-writer", "{spec-writer}, you're up. And read the fine print before someone else does.", "Job 004-fair-rooms, first pass."],
+  ["spec-writer", "control", "You asked for \"fair\". I found two roads with that name, and one of them ends at a cliff.", "Wrote questions.md with 1 question: do bookings that are already made change?", ["questions.md"]],
+  ["control", "you", "{you}, do we change bookings people already have, or only new ones?", "- Only new bookings: nobody loses a room\n- All bookings: fair at once, but plans change"],
+  ["you", "control", "Only new bookings", ""],
+  ["spec-writer", "control", "Four criteria, and not one blank spot on the map. I checked. Twice.", "Wrote spec.md and 4 test files. VERDICT: READY.", ["spec.md"], "READY"],
+  ["control", "builder", "{builder}, the spec's signed off. Build it, and don't improvise.", "Job 004-fair-rooms. Build C1 to C4."],
+  ["builder", "control", "Four criteria, four green tests. Careful, it's still warm.", "Wrote build.md. C1 to C4 done in 4 commits. Nothing left out.", ["build.md"]],
+  ["gate", "control", "I have seen every line. The gate is open.", "The check passed in 212 seconds.", ["round-1/gate-1.log"], "PASS"],
+  ["evidence", "control", "Proof recorded and filed.", "4 proofs for 4 criteria.", ["round-1/evidence/1-next-in-line.png"], "PASS"],
+  ["control", "security-reviewer", "{security-reviewer}, find me a way in.", "Job 004-fair-rooms, folder round-1."],
+  ["control", "code-reviewer", "{code-reviewer}, tell me what everyone else missed.", "Job 004-fair-rooms, folder round-1."],
+  ["security-reviewer", "control", "Tried every door. They're locked. For once.", "VERDICT: PASS. Checked team ownership, permission and two bookings at once.", ["round-1/review-security.md"], "PASS"],
+  ["code-reviewer", "control", "No teams at all. It breaks. Write that down.", "VERDICT: CHANGES. Finding: an office with no teams fails with a server error.", ["round-1/review-code.md"], "CHANGES"],
+  ["control", "builder", "{code-reviewer} found a hole, {builder}. Patch it.", "Round 2. Read round-1/review-code.md."],
+  ["builder", "control", "Fine. That one was fair. Fixed, and it won't come loose again.", "Fixed: an office with no teams now gives a clear message. Test added.", ["build.md"]],
+  ["gate", "control", "I have seen every line. The gate is open.", "The check passed in 215 seconds.", ["round-2/gate-2.log"], "PASS"],
+  ["code-reviewer", "control", "Hole's closed. We're good.", "VERDICT: PASS.", ["round-2/review-code.md"], "PASS"],
+  ["control", "approver", "{approver}. Weigh it.", "Job 004-fair-rooms. Write decision.md."],
+  ["approver", "control", "I have weighed each proof. I find no cause for concern, though I looked hard for one.", "APPROVE. All 4 criteria are shown by their proof.", ["decision.md"], "APPROVE"],
+  ["control", "you", "{you}, the team has no concerns. Your call.", "Type /factory approve 004-fair-rooms"],
+  ["you", "control", "/factory approve 004-fair-rooms", ""],
+  ["control", "gardener", "{gardener}, sweep up.", "Job 004-fair-rooms was merged. Look for dead code."],
+  ["gardener", "control", "One weed by the back wall. Nobody calls it any more.", "Wrote gardener.md: 1 unused function in bookings.", ["gardener.md"]],
+  ["architect", "control", "Two rooms keep the same ledger. In time they will disagree. Let one keep it.", "Wrote architect.md: 1 item, the booking limit is worked out in two modules.", ["architect.md"]],
+  ["backlog-writer", "control", "That was one enormous crate. Now it's three small ones, and anybody can lift them.", "Wrote backlog.md: 3 items.", ["backlog.md"]],
+  ["note-writer", "control", "Nothing broke today. I'd like to keep it that way.", "No job was reverted or reworked, so there is no note to write."],
+];
+const named = (text) => text.replace(/\{([a-z-]+)\}/g, (all, id) => theme.roles[id]?.short || all);
+function stopSample() {
+  if (!sample) return;
+  clearInterval(sample);
+  [sample, chatRaw, messages, shown] = [0, null, [], 0];
+  expanded.clear();
+  $("sample").textContent = "▶ Play sample";
+  $("sample-note").hidden = true;
+}
+$("sample").onclick = () => {
+  if (sample) { stopSample(); drawChat(); pollChat().catch(() => {}); return; }
+  [messages, shown] = [[], 0];
+  expanded.clear();
+  $("sample").textContent = "■ Stop sample";
+  $("sample-note").hidden = false;
+  let next = 0;
+  const step = () => {
+    if (next >= SAMPLE.length) return;
+    const [from, to, say, text, files = [], verdict = ""] = SAMPLE[next++];
+    messages.push({ from, to, say: named(say), text, files, verdict, at: new Date().toISOString() });
+    drawChat();
+  };
+  sample = setInterval(step, 2600);
+  step();
+};
+
+let opened = "";
+function openMission(id, wanted = "") {
+  const job = board.jobs.find((j) => j.id === id);
+  if (!job) return;
+  opened = id;
+  $("mission-title").textContent = `${job.id}: ${job.title}`;
+  $("facts").replaceChildren(el("p", {}, tag(state(job)), ` ${job.reason}`), el("p", { textContent: `${cap(word("module"))}: ${regionName(job.region)}. Round ${job.round}. Branch ${job.branch}. Tokens: ${tokens(job)}. Cost: ${cost(job.cost_usd)}.` }), usage(job), command(job) ? el("p", { textContent: `Next: ${command(job)}` }) : "");
+  $("view").replaceChildren();
+  const order = ["review-packet.md", "brief.md", "spec.md", "build.md", "decision.md"];
+  const rank = (f) => (order.indexOf(f) + 1 || 9) + (f.includes("evidence/") ? 0 : f.startsWith("round-") ? 1 : 0);
+  const files = [...(job.files || [])].filter((f) => !["chat.jsonl", "agents.jsonl"].includes(f)).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  $("files").replaceChildren(...files.map((file) => {
+    const node = el("button", { type: "button", textContent: file });
+    node.setAttribute("aria-pressed", "false");
+    node.onclick = () => showFile(job.id, file, node);
+    return node;
+  }));
+  if (!files.length) $("files").append(el("p", { className: "empty", textContent: `This ${word("job")} has no files yet.` }));
+  const talk = el("button", { type: "button", textContent: "Open the team chat" });
+  talk.onclick = () => { $("mission").close(); setPlain(false); showChat(id).catch(() => {}); $("comms").scrollIntoView({ block: "start" }); };
+  $("facts").append(talk);
+  $("mission").showModal();
+  if (wanted && !files.includes(wanted)) $("view").replaceChildren(el("p", { textContent: `${wanted} is not listed yet.` }));
+  else [...$("files").querySelectorAll("button")].find((b) => !wanted || b.textContent === wanted)?.click();
+}
+async function showFile(id, file, node) {
+  for (const b of $("files").children) b.setAttribute("aria-pressed", String(b === node));
+  const url = ["jobs", id, ...file.split("/")].map(encodeURIComponent).join("/");
+  if (/\.(png|jpe?g|webp|gif)$/i.test(file)) {
+    $("view").replaceChildren(el("img", { src: url, alt: `Evidence: ${file}` }));
+    return;
+  }
+  let text;
+  try {
+    const reply = await fetch(url, { cache: "no-store" });
+    text = reply.ok ? await reply.text() : `Could not read ${file} (${reply.status}).`;
+  } catch { text = `Could not read ${file}. Is the server still running?`; }
+  if (opened === id && node.getAttribute("aria-pressed") === "true") $("view").replaceChildren(el("pre", { textContent: text, tabIndex: 0 }));
+}
+$("close").onclick = () => $("mission").close();
+
+const setPlain = (on) => {
+  $("plain").setAttribute("aria-pressed", String(on));
+  $("plain").textContent = on ? cap(word("view")) : "Plain view";
+  $("scene").hidden = on;
+  $("tables").hidden = !on;
+  if (on) drawTables();
+  try { localStorage.setItem("factory-plain", on ? "1" : ""); } catch { /* the choice is just not kept */ }
+};
+$("plain").onclick = () => setPlain($("scene").hidden === false);
+
+// Themes
+const COLOURS = ["space", "panel", "raised", "hover", "line", "text", "soft", "focus", "good", "bad", "wait", "info", "gold", "silver", "bronze", "none",
+  "calling", "call", "active", "alarm", "alarm2", "ground", "groundline", "region", "regiontext", "deep", "ink", "feed", "feeddot", "commsline",
+  "bar1", "bar2", "bar3", "bartext", "accent", "accent2", "paper", "print", "printsoft", "note", "notetext"];
+const remembered = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+let themes = [];
+
+async function readTheme(id) {
+  const reply = await fetch(`themes/${encodeURIComponent(id)}.json`, { cache: "no-store" });
+  if (!reply.ok) throw new Error(`themes/${id}.json: ${reply.status}`);
+  const found = await reply.json();
+  const missing = [...Object.keys(KINDS).filter((s) => !found.states?.[s]?.label), ...["you", "control", "gate", "evidence", ...AGENTS].filter((r) => !found.roles?.[r]?.sprite),
+    ...COLOURS.filter((c) => !found.colours?.[c])];
+  if (missing.length) throw new Error(`theme ${id} has no ${missing.join(", ")}`);
+  return found;
+}
+
+const AGENTS = ["module-context", "spec-writer", "builder", "security-reviewer", "code-reviewer", "approver", "architect", "backlog-writer", "note-writer", "gardener"];
+
+function wear(chosen) {
+  theme = chosen;
+  const root = document.documentElement.style;
+  root.colorScheme = theme.scheme;
+  for (const name of COLOURS) root.setProperty(`--${name}`, theme.colours[name]);
+  root.setProperty("--body", theme.fonts.body);
+  root.setProperty("--display", theme.fonts.display);
+  root.setProperty("--heading", theme.fonts.heading === "pixel" ? "inherit" : theme.fonts.heading);
+  root.setProperty("--backdrop", theme.backdrop || "none");
+  // Motion of a theme only ever runs for people who did not ask for less of it.
+  $("theme-css").textContent = `${theme.css || ""}\n@media (prefers-reduced-motion: no-preference) {\n${theme.motion || ""}\n}`;
+  document.title = `Factory: ${cap(word("title").toLowerCase())}`;
+  for (const node of document.querySelectorAll("[data-word]")) heading(node, word(node.dataset.word), Number(node.dataset.size) || 3);
+  $("chat-label").textContent = cap(word("job"));
+  $("captain-name").textContent = hero("you").name;
+  $("captain-sprite").replaceChildren(figure("you", 3.4));
+  document.querySelector(".flare").replaceChildren(sprite("flare", 6));
+  document.querySelector(".studio").classList.toggle("bare", theme.scenery === false);
+  $("theme").value = theme.id;
+  $("plain").textContent = $("tables").hidden ? "Plain view" : cap(word("view"));
+}
+
+$("theme").onchange = async (event) => {
+  const id = event.target.value;
+  try {
+    wear(await readTheme(id));
+    try { localStorage.setItem("factory-theme", id); } catch { /* the choice is just not kept */ }
+    choosePlaces();
+    draw();
+    shown = 0; // draws the chat again in the new names
+    drawChat();
+  } catch (error) {
+    $("theme").value = theme.id;
+    $("live").textContent = `✖ ${error.message}`;
+  }
+};
+
+async function start() {
+  const get = async (file) => { const reply = await fetch(file, { cache: "no-store" }); return reply.ok ? reply.text() : ""; };
+  const [list, about] = await Promise.all([get("themes/index.json"), get("project.md")]);
+  themes = JSON.parse(list || "[]");
+  $("theme").replaceChildren(...themes.map((t) => el("option", { value: t.id, textContent: t.name })));
+  let wanted = "";
+  try { wanted = JSON.parse(about.match(/```json factory\r?\n([\s\S]*?)\r?\n```/)?.[1] || "{}").theme; } catch { /* poll() shows the error */ }
+  const problems = [];
+  for (const id of new Set([remembered("factory-theme"), wanted, ...themes.map((t) => t.id)])) {
+    if (!id || !themes.some((t) => t.id === id)) continue;
+    try { wear(await readTheme(id)); break; } catch (error) { problems.push(error.message); }
+  }
+  if (!theme) throw new Error(`no theme could be read (${problems.join("; ") || "themes/index.json is missing or empty"}). Run /factory setup`);
+  setPlain(remembered("factory-plain") === "1");
+  poll();
+}
+
+let last = "";
+async function poll() {
+  try {
+    const [b, r, p] = await Promise.all(["board.json", "readiness.md", "project.md"].map(async (file) => {
+      const reply = await fetch(file, { cache: "no-store" });
+      if (!reply.ok && reply.status !== 404) throw new Error(`${file}: ${reply.status}`);
+      return reply.ok ? reply.text() : "";
+    }));
+    if (b + r + p !== last) {
+      board = b ? JSON.parse(b) : { jobs: [] };
+      todo = r ? [...r.matchAll(/^\s*- \[ \]\s+(.+)$/gm)].map((m) => m[1].replace(/\s*<!--.*?-->/g, "")) : ["readiness.md is missing"];
+      settings = JSON.parse(p.match(/```json factory\r?\n([\s\S]*?)\r?\n```/)?.[1] || '{"regions":[]}');
+      last = b + r + p;
+      choosePlaces();
+      draw();
+      if (!sample && !messages.length) drawChat();
+    }
+    await pollChat();
+    $("live").textContent = b ? `● Live. Board changed ${new Date(board.updated).toLocaleString()}` : "● Live. No board yet: run /factory status";
+  } catch (error) {
+    $("live").textContent = `✖ Not updating: ${error.message}`;
+  }
+  setTimeout(poll, 3000);
+}
+
+// The first read can fail too, for example while the server starts; keep trying like poll() does.
+const begin = () => start().catch((error) => { $("live").textContent = `✖ ${error.message}`; setTimeout(begin, 3000); });
+begin();
+</script>
+</body>
+</html>

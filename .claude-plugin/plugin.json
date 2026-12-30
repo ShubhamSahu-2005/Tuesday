@@ -1,0 +1,8 @@
+{
+  "name": "tuesday",
+  "version": "0.1.0",
+  "description": "A software factory: takes a feature or bug from request to a tested, reviewed pull request that you approve.",
+  "author": { "name": "Shubham Sahu" },
+  "license": "MIT",
+  "keywords": ["agents", "code-review", "specs", "testing", "workflow"]
+}

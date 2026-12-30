@@ -1,0 +1,5 @@
+# Job state stays on this machine. It must survive switching between job branches,
+# which tracked files would not. The pull request carries the review packet.
+/board.json
+/jobs/
+*.tmp
